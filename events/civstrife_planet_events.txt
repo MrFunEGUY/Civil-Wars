@@ -80,7 +80,7 @@ country_event = {
 		}
 		else_if = {
 			limit = { fromfrom.carrier = { has_carrier_flag = plan_slave_revolt } }
-			fromfrom.carrier = { remove_carrier_flag = slave_revolt }
+			fromfrom.carrier = { remove_carrier_flag = plan_slave_revolt }
 			from = { set_country_flag = plan_slave_rebel_country }
 		}
 		# Sectoral Rebellions
@@ -148,6 +148,7 @@ country_event = {
 			else_if = {
 				limit = { fromfrom.carrier = { has_carrier_flag = balkan_war } }
 				fromfrom.carrier = { remove_carrier_flag = balkan_war }
+				every_owned_planet = { limit = { has_carrier_flag = balkan_war } remove_carrier_flag = balkan_war }
 				country_event = { id = civcom.1000 }
 			}
 			else_if = {
@@ -259,10 +260,7 @@ country_event = {
 			else_if = {
 				limit = { has_carrier_flag = balkan_war }
 				remove_carrier_flag = balkan_war
-			}
-			else_if = {
-				limit = { has_carrier_flag = balkan_war }
-				remove_carrier_flag = balkan_war
+				owner = { every_owned_planet = { limit = { has_carrier_flag = balkan_war } remove_carrier_flag = balkan_war } }
 			}
 			else_if = {
 				limit = { has_carrier_flag = plan_slave_revolt }

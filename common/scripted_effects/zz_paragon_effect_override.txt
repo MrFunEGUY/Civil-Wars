@@ -200,24 +200,27 @@ paragon_origin_launch_rebelion = {
 				limit = { has_any_ethic = yes }
 				random_list = {
 					2 = {
-						pop_group_transfer_ethic = {
+						pop_group_add_ethic_effect = {
 							POP_GROUP = this
 							ETHOS = ethic_authoritarian
 							PERCENTAGE = 1 # 100%
+							RANDOM = 0
 						}
 					}
 					1 = {
-						pop_group_transfer_ethic = {
+						pop_group_add_ethic_effect = {
 							POP_GROUP = this
 							ETHOS = ethic_xenophobe
 							PERCENTAGE = 1 # 100%
+							RANDOM = 0
 						}
 					}
 					2 = {
-						pop_group_transfer_ethic = {
+						pop_group_add_ethic_effect = {
 							POP_GROUP = this
 							ETHOS = ethic_militarist
 							PERCENTAGE = 1 # 100%
+							RANDOM = 0
 						}
 					}
 				}
@@ -455,6 +458,8 @@ paragon_origin_launch_rebelion = {
 			}
 		}
 
+		remove_counted_sector = yes
+
 		# I Imagine this should stay past the first loop
 		event_target:civwar_party = {
 			save_event_target_as = civwar_party
@@ -673,24 +678,27 @@ paragon_origin_launch_rebelion = {
 						limit = { has_any_ethic = yes }
 						random_list = {
 							2 = {
-								pop_group_transfer_ethic = {
+								pop_group_add_ethic_effect = {
 									POP_GROUP = this
 									ETHOS = ethic_authoritarian
 									PERCENTAGE = 1 # 100%
+									RANDOM = 0
 								}
 							}
 							1 = {
-								pop_group_transfer_ethic = {
+								pop_group_add_ethic_effect = {
 									POP_GROUP = this
 									ETHOS = ethic_xenophobe
 									PERCENTAGE = 1 # 100%
+									RANDOM = 0
 								}
 							}
 							2 = {
-								pop_group_transfer_ethic = {
+								pop_group_add_ethic_effect = {
 									POP_GROUP = this
 									ETHOS = ethic_militarist
 									PERCENTAGE = 1 # 100%
+									RANDOM = 0
 								}
 							}
 						}
@@ -867,8 +875,8 @@ paragon_origin_launch_rebelion = {
 					limit = { has_carrier_flag = maybe_balkan_war }
 					position = 0
 					order_by = trigger:pop_amount
+					
 					remove_carrier_flag = maybe_balkan_war
-
 					save_event_target_as = civil_war_planet
 					solar_system = { set_timed_star_flag = { flag = civwar_planet months = 3 } }
 					every_owned_pop_group = {

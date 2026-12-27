@@ -592,7 +592,7 @@ country_event = { # Setup for Rebellions (create_rebels)
 						starbase = { set_owner = root }
 						swap_fleets_in_system = yes
 					}
-					remove_sector_flag = nat_sector_rebellion_@event_target:sector_capital_planet
+					remove_sector_flag = sec_slave_revolt_@event_target:sector_capital_planet
 				}
 			}
 		}
@@ -948,7 +948,7 @@ country_event = { # Has Vassals, Vassal Interaction
 			# Declare War
 			# Nationalist
 			if = {
-				limit = { event_target:civwar_rebels.ruler = { has_leader_flag = civil_war_ruler_nationalist } }
+				limit = { event_target:civwar_rebels = { has_origin = origin_nationalist_rebellion } }
 				if = { # Query Motherland if possible
 					limit = {
 						event_target:nat_motherland_model = {

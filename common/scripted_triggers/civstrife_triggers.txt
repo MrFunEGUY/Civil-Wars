@@ -1875,13 +1875,13 @@ is_standard_faction_country = {
 ###########################
 
 can_be_traitor = {
-	is_loyal = no
+	is_loyal_to_gov = no
 	is_heir = no
 	is_ruler = no
 	is_fake_leader = no
 }
 
-is_loyal = {
+is_loyal_to_gov = {
 	has_leader_flag = loyal_to_state
 }
 
@@ -2016,6 +2016,8 @@ is_civstrife_plan_sit = {
 
 is_civstrife_sec_sit = {
 	OR = {
+		is_situation_type = situation_civstrife_faction_sep_sec
+		is_situation_type = situation_civstrife_faction_iso_sep_sec
 		is_situation_type = situation_civstrife_sep_slaves_sec
 	}
 }

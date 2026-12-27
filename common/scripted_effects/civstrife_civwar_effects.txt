@@ -2850,6 +2850,8 @@ create_civil_war = {
 					}
 				}
 
+				remove_counted_sector = yes
+
 				# I Imagine this should stay past the first loop
 				event_target:civwar_party = {
 					save_event_target_as = civwar_party
@@ -2997,7 +2999,7 @@ create_civil_war = {
 						else = { random_owned_pop_group = { species = { save_event_target_as = civwar_species } } }
 						if = { ## If theyre literally neighbors, make it a total civil war
 							limit = { solar_system = { any_neighbor_system = { is_capital_system = yes space_owner = { is_same_empire = root.owner } } } }
-							owner = { save_event_target_as = event_target:civwar_originator }
+							owner = { save_event_target_as = civwar_originator }
 							set_carrier_flag = total_civil_war_planet
 						}
 						set_carrier_flag = small_civil_war
@@ -3073,6 +3075,7 @@ create_civil_war = {
 							position = 0
 							order_by = trigger:pop_amount
 
+							remove_carrier_flag = maybe_balkan_war
 							save_event_target_as = civil_war_planet
 							solar_system = { set_timed_star_flag = { flag = civwar_planet months = 3 } }
 							every_owned_pop_group = {
@@ -3510,6 +3513,8 @@ create_civil_war = {
 					}
 				}
 
+				remove_counted_sector = yes
+
 				# I Imagine this should stay past the first loop
 				if = {
 					limit = { exists = event_target:civwar_party }
@@ -3623,7 +3628,7 @@ create_civil_war = {
 
 						if = { ## If theyre literally neighbors, make it a total civil war
 							limit = { solar_system = { any_neighbor_system = { is_capital_system = yes space_owner = { is_same_empire = root.owner } } } }
-							owner = { save_event_target_as = event_target:civwar_originator }
+							owner = { save_event_target_as = civwar_originator }
 							set_carrier_flag = total_civil_war_planet
 						}
 						set_carrier_flag = small_civil_war
@@ -3717,6 +3722,7 @@ create_civil_war = {
 							position = 0
 							order_by = trigger:pop_amount
 
+							remove_carrier_flag = maybe_balkan_war
 							save_event_target_as = civil_war_planet
 							solar_system = { set_timed_star_flag = { flag = civwar_planet months = 3 } }
 							if = {
@@ -3975,6 +3981,8 @@ create_civil_war = {
 							}
 						}
 					}
+
+					remove_counted_sector = yes
 
 					# I Imagine this should stay past the first loop
 					event_target:civwar_party = {
@@ -6954,10 +6962,10 @@ get_country_after_setup = {
 		if = {
 			limit = {
 				has_country_flag = civwar_mil
-				is_fanatic_materialist = no
+				is_fanatic_militarist = no
 			}
 			while = {
-				limit = { is_fanatic_materialist = no }
+				limit = { is_fanatic_militarist = no }
 				shift_ethic = ethic_militarist
 			}
 		}
@@ -7424,7 +7432,7 @@ after_declare_war_effect = {
 						overlord = { country_event = { id = civwar.2000 days = 1 } }
 					}
 					else_if = {
-						limit = { event_target:civwar_rebels.ruler = { has_leader_flag = civil_war_ruler_nationalist } }
+						limit = { event_target:civwar_rebels = { has_origin = origin_nationalist_rebellion } }
 						if = { # Query Motherland if possible
 							limit = {
 								event_target:nat_motherland_model = {
@@ -7445,7 +7453,7 @@ after_declare_war_effect = {
 				}
 				# Nationalist
 				else_if = {
-					limit = { event_target:civwar_rebels.ruler = { has_leader_flag = civil_war_ruler_nationalist } }
+					limit = { event_target:civwar_rebels = { has_origin = origin_nationalist_rebellion } }
 					if = { # Query Motherland if possible
 						limit = {
 							event_target:nat_motherland_model = {
@@ -11285,6 +11293,9 @@ remove_warring_subjects = {
 		prev = { remove_war_participant = prev }
 	}
 }
+
+remove_counted_sector = { every_owned_sector = { limit = { has_sector_flag = counted_sector } remove_sector_flag = counted_sector } }
+
 
 ######
 

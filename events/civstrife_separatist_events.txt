@@ -562,6 +562,7 @@ country_event = { # Find isolated sectors
 	is_triggered_only = yes
 
 	trigger = {
+		is_nomadic = no
 		is_country_type_with_subjects = yes
 		these_are_rebels_in_rebellion = no
 		under_one_rule_check = yes
@@ -1250,6 +1251,8 @@ situation_event = { # Sectoral Revolt Event
 					}
 				}
 
+				remove_counted_sector = yes
+
 				make_isolated_sector_country = yes
 			}
 		}
@@ -1410,7 +1413,7 @@ country_event = { # Slave Decrease unrest Counter
 						fundamental_planet_slave_untick_check = yes
 					}
 				}
-				clear_variable = revolt_tick
+				clear_variable = slave_revolt_tick
 			}
 			else_if = {
 				limit = {
@@ -1422,7 +1425,7 @@ country_event = { # Slave Decrease unrest Counter
 						fundamental_planet_slave_untick_check = yes
 					}
 				}
-				subtract_variable = { which = revolt_tick value = 1 }
+				subtract_variable = { which = slave_revolt_tick value = 1 }
 			}
 			else_if = {
 				limit = {
@@ -2070,7 +2073,7 @@ country_event = { # Remove Separatists from capital and core sector (ie if you m
 			any_owned_sector = {
 				OR = {
 					has_sector_flag = sector_sep_active
-					has_sector_flag = sector_slave_sep_active
+					has_sector_flag = sec_slave_sep_active
 				}
 				any_owned_planet = { is_capital = yes }
 			}
@@ -2104,16 +2107,16 @@ country_event = { # Remove Separatists from capital and core sector (ie if you m
 		if = {
 			limit = {
 				any_owned_sector = {
-					has_sector_flag = sector_slave_sep_active
+					has_sector_flag = sec_slave_sep_active
 					any_owned_planet = { is_capital = yes }
 				}
 			}
 			random_owned_sector = {
 				limit = {
-					has_sector_flag = sector_slave_sep_active
+					has_sector_flag = sec_slave_sep_active
 					any_owned_planet = { is_capital = yes }
 				}
-				remove_sector_flag = sector_slave_sep_active
+				remove_sector_flag = sec_slave_sep_active
 			}
 		}
 		

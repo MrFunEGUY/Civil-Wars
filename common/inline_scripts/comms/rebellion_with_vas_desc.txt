@@ -7,6 +7,16 @@ desc = {
 			event_target:civwar_rebels = {
 				has_country_flag = plan_rebel_country
 				is_standard_faction_country = yes
+				NOT = { ruler = { has_leader_flag = civil_war_ruler_new } }
+			}
+		}
+
+		success_text = {
+			text = civcom.1005.newleader.plan.desc
+			event_target:civwar_rebels = {
+				has_country_flag = plan_rebel_country
+				is_standard_faction_country = yes
+				ruler = { has_leader_flag = civil_war_ruler_new }
 			}
 		}
 

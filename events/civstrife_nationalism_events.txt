@@ -1360,7 +1360,7 @@ carrier_event = { # Frontier Planet + Sector -> Integrated Planet + Sector
 	is_triggered_only = yes
 
 	trigger = {
-		owner = { is_nomadic = no }
+		owner? = { is_nomadic = no }
 		exists = event_target:original_owner
 		is_owned_by = event_target:original_owner
 	}
@@ -1456,6 +1456,7 @@ carrier_event = { # Integrated Planet + Sector -> Fundamental Planet + Sector
 #FromFrom = Former Owner (if any)
 #From = Country scope (new owner)
 #This = Planet scope
+## this event might not make sense because transferred sectors become frontier
 carrier_event = { # Get nat Flags when a planet changes owners
 	id = civnat.2100
 	hide_window = yes
@@ -1488,7 +1489,7 @@ carrier_event = { # Get nat Flags when a planet changes owners
 			}
 			else = {
 				if = {
-					limit = { sector = { any_owned_planet = { has_carrier_flag = fundamental_sector_@root.owner } } }
+					limit = { sector = { any_owned_planet = { has_carrier_flag = fundamental_planet_@root.owner } } }
 					set_carrier_flag = fundamental_planet_@root.owner
 					sector = {
 						set_sector_flag = fundamental_sector_@root.owner
@@ -1501,7 +1502,7 @@ carrier_event = { # Get nat Flags when a planet changes owners
 					}
 				}
 				else_if = {
-					limit = { sector = { any_owned_planet = { has_carrier_flag = integrated_sector_@root.owner } } }
+					limit = { sector = { any_owned_planet = { has_carrier_flag = integrated_planet_@root.owner } } }
 					set_carrier_flag = integrated_planet_@root.owner
 					sector = { set_sector_flag = integrated_sector_@root.owner }
 					
