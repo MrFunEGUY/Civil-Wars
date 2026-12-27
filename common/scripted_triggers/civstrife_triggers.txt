@@ -2791,6 +2791,9 @@ is_able_to_assist_rebels = {
 	NOT = { has_non_aggression_pact = event_target:civwar_originator }
 	NOT = { any_war = { using_war_goal = { type = wg_total_civwar owner = prev } } }
 	NOT = { any_war = { using_war_goal = { type = wg_total_civwar_rebel owner = prev } } }
+	## They can be invited to join anyway, so doesnt make sense to disable this option.
+	# NOT = { any_war = { using_war_goal = { type = wg_total_civwar owner = event_target:civwar_rebels } } }
+	# NOT = { any_war = { using_war_goal = { type = wg_total_civwar_rebel owner = event_target:civwar_rebels } } }
 	if = {
 		limit = {
 			exists = event_target:civwar_originator.overlord

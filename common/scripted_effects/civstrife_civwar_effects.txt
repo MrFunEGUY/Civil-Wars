@@ -314,7 +314,7 @@ after_comms_cleanup_effect = { # root is event_target:civwar_originator, if they
 	
 	if = { # Request assistance from neighbors
 		limit = {
-			event_target:civwar_rebels? = { is_at_war_with = event_target:civwar_originator }
+			event_target:civwar_rebels = { is_at_war_with = event_target:civwar_originator }
 			any_country = {
 				is_able_to_assist_rebels = yes
 				any_system_within_border = {
@@ -1378,16 +1378,9 @@ make_isolated_sector_country = {
 								inline_script = { script = civil_war_country_creation/isolated_sector }
 							}
 						}
-						3 = { # Democratic
+						5 = { # Democratic
 							create_country = {
 								authority = auth_democratic
-								ethos = random
-								inline_script = { script = civil_war_country_creation/isolated_sector }
-							}
-						}
-						2 = { # Strict Democratic
-							create_country = {
-								authority = auth_strict_democratic
 								ethos = random
 								inline_script = { script = civil_war_country_creation/isolated_sector }
 							}
@@ -1425,16 +1418,9 @@ make_isolated_sector_country = {
 								inline_script = { script = civil_war_country_creation/isolated_sector }
 							}
 						}
-						3 = { # Democratic
+						5 = { # Democratic
 							create_country = {
 								authority = auth_democratic
-								ethos = random
-								inline_script = { script = civil_war_country_creation/isolated_sector }
-							}
-						}
-						2 = { # Strict Democratic
-							create_country = {
-								authority = auth_strict_democratic
 								ethos = random
 								inline_script = { script = civil_war_country_creation/isolated_sector }
 							}
@@ -1512,16 +1498,9 @@ make_isolated_sector_country = {
 								inline_script = { script = civil_war_country_creation/isolated_sector }
 							}
 						}
-						3 = { # Democratic
+						5 = { # Democratic
 							create_country = {
 								authority = auth_democratic
-								ethos = random
-								inline_script = { script = civil_war_country_creation/isolated_sector }
-							}
-						}
-						2 = { # Strict Democratic
-							create_country = {
-								authority = auth_strict_democratic
 								ethos = random
 								inline_script = { script = civil_war_country_creation/isolated_sector }
 							}
@@ -1895,53 +1874,45 @@ make_succession_crisis_dynast_country = {
 get_ethic_plan_rebels = {
 	optimize_memory
 
-	get_planetary_reb_number = yes
-
-	event_target:cw_scope_initializer = {
-
-		switch = {
-			trigger = has_ethic
-			ethic_authoritarian = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = authoritarian } } }
-			ethic_egalitarian = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = egalitarian } } }
-			ethic_militarist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = militarist } } }
-			ethic_pacifist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = pacifist } } }
-			ethic_materialist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = materialist } } }
-			ethic_spiritualist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = spiritualist } } }
-			ethic_xenophile = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = xenophile } } }
-			ethic_xenophobe = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = xenophobe } } }
-			ethic_socialism = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = socialism } } }
-			ethic_capitalism = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = capitalism } } }
-			ethic_cooperative = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = cooperative } } }
-			ethic_competitive = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = competitive } } }
-			ethic_industrial = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = industrial } } }
-			ethic_green = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = green } } }
-			ethic_anthropocentric = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = anthropocentric } } }
-			ethic_ecocentric = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = ecocentric } } }
-			ethic_elitist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = elitist } } }
-			ethic_pluralist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = pluralist } } }
+	if = {
+		limit = { has_carrier_flag = total_civil_war_planet }
+		if = {
+			limit = { owner = { has_unique_origin = no } }
+			event_target:civil_war_planet = { inline_script = { script = civil_war_country_creation/total_civil_war_rebels } }
 		}
+		else = {
+			event_target:civil_war_planet = { inline_script = { script = civil_war_country_creation/total_civil_war_rebels_unique } }
+		}
+		# remove_carrier_flag = total_civil_war_planet
+	}
 
-		# switch = {
-		# 	trigger = has_ethic
-		# 	ethic_authoritarian = { event_target:civil_war_planet = { create_auth_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_egalitarian = { event_target:civil_war_planet = { create_egal_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_militarist = { event_target:civil_war_planet = { create_mil_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_pacifist = { event_target:civil_war_planet = { create_pac_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_materialist = { event_target:civil_war_planet = { create_mat_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_spiritualist = { event_target:civil_war_planet = { create_spi_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_xenophile = { event_target:civil_war_planet = { create_phile_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_xenophobe = { event_target:civil_war_planet = { create_phobe_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_socialism = { event_target:civil_war_planet = { create_soc_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_capitalism = { event_target:civil_war_planet = { create_cap_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_cooperative = { event_target:civil_war_planet = { create_coop_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_competitive = { event_target:civil_war_planet = { create_comp_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_industrial = { event_target:civil_war_planet = { create_indus_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_green = { event_target:civil_war_planet = { create_green_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_anthropocentric = { event_target:civil_war_planet = { create_anthro_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_ecocentric = { event_target:civil_war_planet = { create_eco_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_elitist = { event_target:civil_war_planet = { create_elite_country = { COUNTRY_REBELS = rebels } } }
-		# 	ethic_pluralist = { event_target:civil_war_planet = { create_plur_country = { COUNTRY_REBELS = rebels } } }
-		# }
+	else = {
+		get_planetary_reb_number = yes
+
+		event_target:cw_scope_initializer = {
+
+			switch = {
+				trigger = has_ethic
+				ethic_authoritarian = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = authoritarian } } }
+				ethic_egalitarian = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = egalitarian } } }
+				ethic_militarist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = militarist } } }
+				ethic_pacifist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = pacifist } } }
+				ethic_materialist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = materialist } } }
+				ethic_spiritualist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = spiritualist } } }
+				ethic_xenophile = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = xenophile } } }
+				ethic_xenophobe = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = xenophobe } } }
+				ethic_socialism = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = socialism } } }
+				ethic_capitalism = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = capitalism } } }
+				ethic_cooperative = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = cooperative } } }
+				ethic_competitive = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = competitive } } }
+				ethic_industrial = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = industrial } } }
+				ethic_green = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = green } } }
+				ethic_anthropocentric = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = anthropocentric } } }
+				ethic_ecocentric = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = ecocentric } } }
+				ethic_elitist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = elitist } } }
+				ethic_pluralist = { event_target:civil_war_planet = { create_ethic_country = { COUNTRY_REBELS = rebels FAN_ETH = pluralist } } }
+			}
+		}
 	}
 }
 
@@ -1980,15 +1951,6 @@ get_gen_plan_rebels = {
 			inline_script = { script = modifiers/authority_doubler_modifier AUTH = oligarchic }
 		}
 		##################
-		5 = {
-			create_rebels = {
-				authority = auth_strict_democratic
-				inline_script = { script = civil_war_country_creation/gen_plan_rebels }
-				ethos = { ethic = ethic_egalitarian }
-			}
-			inline_script = { script = modifiers/authority_doubler_modifier AUTH = strict_democratic }
-			inline_script = { script = modifiers/modded_auth_check MOD = has_ecaf_mod }
-		}
 		20 = {
 			create_rebels = {
 				authority = auth_dict_democratic
@@ -2052,15 +2014,6 @@ get_gen_sec_rebels = {
 			inline_script = { script = modifiers/authority_doubler_modifier AUTH = oligarchic }
 		}
 		##################
-		5 = {
-			create_rebels = {
-				authority = auth_strict_democratic
-				inline_script = { script = civil_war_country_creation/gen_sec_rebels }
-				ethos = { ethic = ethic_egalitarian }
-			}
-			inline_script = { script = modifiers/authority_doubler_modifier AUTH = strict_democratic }
-			inline_script = { script = modifiers/modded_auth_check MOD = has_ecaf_mod }
-		}
 		20 = {
 			create_rebels = {
 				authority = auth_dict_democratic
@@ -2203,14 +2156,6 @@ get_plan_slave_rebels = {
 			inline_script = { script = modifiers/authority_doubler_modifier AUTH = dict_democratic }
 			inline_script = { script = modifiers/modded_auth_check MOD = has_ecaf_mod }
 		}
-		45 = {
-			create_rebels = {
-				authority = auth_strict_democratic
-				inline_script = { script = civil_war_country_creation/slave_rebels ETH_1 = ethic_fanatic_egalitarian ETH_2 = ethic_fanatic_militarist }
-			}
-			inline_script = { script = modifiers/authority_doubler_modifier AUTH = strict_democratic }
-			inline_script = { script = modifiers/modded_auth_check MOD = has_ecaf_mod }
-		}
 		50 = {
 			create_rebels = {
 				authority = auth_bugged_direct_democratic
@@ -2297,14 +2242,6 @@ get_sec_slave_rebels = {
 			inline_script = { script = modifiers/authority_doubler_modifier AUTH = dict_democratic }
 			inline_script = { script = modifiers/modded_auth_check MOD = has_ecaf_mod }
 		}
-		45 = {
-			create_rebels = {
-				authority = auth_strict_democratic
-				inline_script = { script = civil_war_country_creation/slave_rebels ETH_1 = ethic_fanatic_egalitarian ETH_2 = ethic_fanatic_militarist }
-			}
-			inline_script = { script = modifiers/authority_doubler_modifier AUTH = strict_democratic }
-			inline_script = { script = modifiers/modded_auth_check MOD = has_ecaf_mod }
-		}
 		50 = {
 			create_rebels = {
 				authority = auth_bugged_direct_democratic
@@ -2332,72 +2269,131 @@ get_sec_slave_rebels = {
 #### Ethic-based Countries
 create_ethic_country = {
 	optimize_memory
-	random_list = {
-		0 = {
-			create_$COUNTRY_REBELS$ = {
-				authority = auth_democratic
-				inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ ETH_2 = random }
+	if = {
+		limit = { is_nomadic = no }
+		random_list = {
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_democratic
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = no }
+				}
+				inline_script = { script = modifiers/democratic_modifiers }
 			}
-			inline_script = { script = modifiers/democratic_modifiers }
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_imperial
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = no }
+				}
+				inline_script = { script = modifiers/imperial_modifiers }
+			}
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_dictatorial
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = no }
+				}
+				inline_script = { script = modifiers/dictatorial_modifiers }
+			}
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_oligarchic
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = no }
+				}
+				inline_script = { script = modifiers/oligarchic_modifiers }
+			}
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_corporate
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = no }
+				}
+				inline_script = { script = modifiers/corporate_modifiers }
+			}
+			###########
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_dict_democratic
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = no }
+				}
+				inline_script = { script = modifiers/dict_democratic_modifiers }
+			}
+			###########
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_bugged_direct_democratic
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = no }
+				}
+				inline_script = { script = modifiers/bugged_direct_democratic_modifiers }
+			}
+			###########
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_direct_democratic
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = no }
+				}
+				inline_script = { script = modifiers/direct_democratic_modifiers }
+			}
 		}
-		0 = {
-			create_$COUNTRY_REBELS$ = {
-				authority = auth_imperial
-				inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ ETH_2 = random }
+	}
+	else = {
+		random_list = {
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_democratic
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = yes }
+				}
+				inline_script = { script = modifiers/democratic_modifiers }
 			}
-			inline_script = { script = modifiers/imperial_modifiers }
-		}
-		0 = {
-			create_$COUNTRY_REBELS$ = {
-				authority = auth_dictatorial
-				inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ ETH_2 = random }
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_imperial
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = yes }
+				}
+				inline_script = { script = modifiers/imperial_modifiers }
 			}
-			inline_script = { script = modifiers/dictatorial_modifiers }
-		}
-		0 = {
-			create_$COUNTRY_REBELS$ = {
-				authority = auth_oligarchic
-				inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ ETH_2 = random }
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_dictatorial
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = yes }
+				}
+				inline_script = { script = modifiers/dictatorial_modifiers }
 			}
-			inline_script = { script = modifiers/oligarchic_modifiers }
-		}
-		0 = {
-			create_$COUNTRY_REBELS$ = {
-				authority = auth_corporate
-				inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ ETH_2 = random }
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_oligarchic
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = yes }
+				}
+				inline_script = { script = modifiers/oligarchic_modifiers }
 			}
-			inline_script = { script = modifiers/corporate_modifiers }
-		}
-		###########
-		0 = {
-			create_$COUNTRY_REBELS$ = {
-				authority = auth_strict_democratic
-				inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ ETH_2 = random }
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_corporate
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = yes }
+				}
+				inline_script = { script = modifiers/corporate_modifiers }
 			}
-			inline_script = { script = modifiers/strict_democratic_modifiers }
-		}
-		0 = {
-			create_$COUNTRY_REBELS$ = {
-				authority = auth_dict_democratic
-				inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ ETH_2 = random }
+			###########
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_dict_democratic
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = yes }
+				}
+				inline_script = { script = modifiers/dict_democratic_modifiers }
 			}
-			inline_script = { script = modifiers/dict_democratic_modifiers }
-		}
-		###########
-		0 = {
-			create_$COUNTRY_REBELS$ = {
-				authority = auth_bugged_direct_democratic
-				inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ ETH_2 = random }
+			###########
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_bugged_direct_democratic
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = yes }
+				}
+				inline_script = { script = modifiers/bugged_direct_democratic_modifiers }
 			}
-			inline_script = { script = modifiers/bugged_direct_democratic_modifiers }
-		}
-		###########
-		0 = {
-			create_$COUNTRY_REBELS$ = {
-				authority = auth_direct_democratic
-				inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ ETH_2 = random }
+			###########
+			0 = {
+				create_$COUNTRY_REBELS$ = {
+					authority = auth_direct_democratic
+					inline_script = { script = civil_war_country_creation/gen_$COUNTRY_REBELS$ ETH_1 = ethic_fanatic_$FAN_ETH$ NOMAD = yes }
+				}
+				inline_script = { script = modifiers/direct_democratic_modifiers }
 			}
-			inline_script = { script = modifiers/direct_democratic_modifiers }
 		}
 	}
 
@@ -2415,7 +2411,7 @@ create_ethic_country = {
 			last_created_country = { is_spiritualist = yes }
 			last_created_country = { NOT = { has_valid_civic = civic_fanatic_purifiers } }
 		}
-		last_created_country = { random = { chance = 45 force_add_civic = civic_fanatic_purifiers } }
+		last_created_country = { random = { chance = 33 force_add_civic = civic_fanatic_purifiers } }
 	}
 }
 
@@ -2462,27 +2458,12 @@ created_civwar_rebel_country_effect = {
 				ethic_ecocentric = { owner = { inline_script = { script = effects/created_civwar_rebel_leader_ethic ETHIC = ecocentric } } }
 				ethic_elitist = { owner = { inline_script = { script = effects/created_civwar_rebel_leader_ethic ETHIC = elitist } } }
 				ethic_pluralist = { owner = { inline_script = { script = effects/created_civwar_rebel_leader_ethic ETHIC = pluralist } } }
-
-				# ethic_egalitarian = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = egalitarian } } }
-				# ethic_authoritarian = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = authoritarian } } }
-				# ethic_spiritualist = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = spiritualist } } }
-				# ethic_materialist = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = materialist } } }
-				# ethic_militarist = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = militarist } } }
-				# ethic_pacifist = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = pacifist } } }
-				# ethic_xenophile = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = xenophile } } }
-				# ethic_xenophobe = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = xenophobe } } }
-				# ethic_socialism = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = socialism } } }
-				# ethic_capitalism = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = capitalism } } }
-				# ethic_cooperative = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = cooperative } } }
-				# ethic_competitive = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = competitive } } }
-				# ethic_industrial = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = industrial } } }
-				# ethic_green = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = green } } }
-				# ethic_anthropocentric = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = anthropocentric } } }
-				# ethic_ecocentric = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = ecocentric } } }
-				# ethic_elitist = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = elitist } } }
-				# ethic_pluralist = { owner = { created_civwar_rebel_leader_ethic = { ETHIC = pluralist } } }
 			}
 		}
+	}
+	else_if = {
+		limit = { exists = event_target:cw_war_leader }
+		event_target:cw_war_leader = { save_event_target_as = new_rebel_leader }
 	}
 	else_if = {
 		limit = {
@@ -2490,6 +2471,7 @@ created_civwar_rebel_country_effect = {
 				exists = event_target:new_rebel_leader
 				has_origin = origin_nationalist_rebellion
 				has_origin = origin_civstrife_slave_rebellion
+				event_target:cw_scope_initializer = { is_ruler = yes }
 			}
 			event_target:civil_war_planet.owner = {
 				any_owned_leader = {
@@ -2703,8 +2685,6 @@ create_civil_war = {
 					}
 				}
 
-				set_recent_civwar_flag = yes
-
 				create_party_name_leader = yes
 
 				random_owned_sector = {
@@ -2870,8 +2850,6 @@ create_civil_war = {
 					}
 				}
 
-				set_recent_civwar_flag = yes
-
 				# I Imagine this should stay past the first loop
 				event_target:civwar_party = {
 					save_event_target_as = civwar_party
@@ -3001,17 +2979,26 @@ create_civil_war = {
 						}
 						save_event_target_as = civil_war_planet
 						solar_system = { set_timed_star_flag = { flag = civwar_planet months = 3 } }
-						every_owned_pop_group = {
-							limit = {
-								pop_faction? = { is_same_value = event_target:civwar_party }
+						if = {
+							limit = { exists = event_target:civwar_party }
+							every_owned_pop_group = {
+								limit = { pop_faction? = { is_same_value = event_target:civwar_party } }
+								event_target:civwar_party = { change_variable = { which = mil_support value = 1 } }
 							}
-							event_target:civwar_party = { change_variable = { which = mil_support value = 1 } }
+							if = {
+								limit = { any_owned_pop_group = { pop_faction? = { is_same_value = event_target:civwar_party } } }
+								random_owned_pop_group = {
+									limit = { pop_faction? = { is_same_value = event_target:civwar_party } }
+									species = { save_event_target_as = civwar_species }
+								}
+							}
+							else = { random_owned_pop_group = { species = { save_event_target_as = civwar_species } } }
 						}
-						random_owned_pop_group = {
-							limit = {
-								pop_faction? = { is_same_value = event_target:civwar_party }
-							}
-							species = { save_event_target_as = civwar_species }
+						else = { random_owned_pop_group = { species = { save_event_target_as = civwar_species } } }
+						if = { ## If theyre literally neighbors, make it a total civil war
+							limit = { solar_system = { any_neighbor_system = { is_capital_system = yes space_owner = { is_same_empire = root.owner } } } }
+							owner = { save_event_target_as = event_target:civwar_originator }
+							set_carrier_flag = total_civil_war_planet
 						}
 						set_carrier_flag = small_civil_war
 						get_ethic_plan_rebels = yes
@@ -3104,7 +3091,6 @@ create_civil_war = {
 							set_carrier_flag = balkan_war
 							set_carrier_flag = ethic_planet_rebellion_@this # Such that Balkanization doesnt result in a bunch of wars numbered different civil wars at the same time
 							get_ethic_plan_rebels = yes
-							set_recent_civwar_flag = yes
 						}
 					}
 				}
@@ -3182,7 +3168,6 @@ create_civil_war = {
 				limit = { event_target:civwar_party = { is_regular_faction = yes } }
 				set_carrier_flag = ethic_sector_rebellion
 				get_ethic_plan_rebels = yes
-				set_recent_civwar_flag = yes
 				sector = { set_sector_flag = ethic_sector_rebellion_@event_target:civil_war_planet }
 			}
 			else = {
@@ -3279,7 +3264,6 @@ create_civil_war = {
 			set_carrier_flag = ethic_planet_rebellion_@this
 			owner = { create_party_name_leader = yes }
 			get_ethic_plan_rebels = yes
-			set_recent_civwar_flag = yes
 			root = { situation_event = { id = civethic.9000 } }
 		}
 		else = {
@@ -3612,17 +3596,35 @@ create_civil_war = {
 						}
 						save_event_target_as = civil_war_planet
 						solar_system = { set_timed_star_flag = { flag = civwar_planet months = 3 } }
-						every_owned_pop_group = {
-							limit = {
-								pop_faction? = { is_same_value = event_target:civwar_party }
+						if = {
+							limit = { exists = event_target:civwar_party }
+							every_owned_pop_group = {
+								limit = { pop_faction? = { is_same_value = event_target:civwar_party } }
+								event_target:civwar_party = { change_variable = { which = mil_support value = 1 } }
 							}
-							event_target:civwar_party = { change_variable = { which = mil_support value = 1 } }
+							if = {
+								limit = { any_owned_pop_group = { pop_faction? = { is_same_value = event_target:civwar_party } } }
+								random_owned_pop_group = {
+									limit = { pop_faction? = { is_same_value = event_target:civwar_party } }
+									species = { save_event_target_as = civwar_species }
+								}
+							}
+							else_if = {
+								limit = { any_owned_pop_group = { species = { is_same_species = event_target:cw_war_leader.species } } }
+								event_target:cw_war_leader.species = { save_event_target_as = civwar_species }
+							}
+							else = { random_owned_pop_group = { species = { save_event_target_as = civwar_species } } }
 						}
-						random_owned_pop_group = {
-							limit = {
-								pop_faction? = { is_same_value = event_target:civwar_party }
-							}
-							species = { save_event_target_as = civwar_species }
+						else_if = {
+							limit = { any_owned_pop_group = { species = { is_same_species = event_target:cw_war_leader.species } } }
+							event_target:cw_war_leader.species = { save_event_target_as = civwar_species }
+						}
+						else = { random_owned_pop_group = { species = { save_event_target_as = civwar_species } } }
+
+						if = { ## If theyre literally neighbors, make it a total civil war
+							limit = { solar_system = { any_neighbor_system = { is_capital_system = yes space_owner = { is_same_empire = root.owner } } } }
+							owner = { save_event_target_as = event_target:civwar_originator }
+							set_carrier_flag = total_civil_war_planet
 						}
 						set_carrier_flag = small_civil_war
 						get_ethic_plan_rebels = yes
@@ -3642,12 +3644,19 @@ create_civil_war = {
 								solar_system = { is_capital_system = no }
 								has_ground_combat = no
 								is_occupied_flag = no
-								pop_amount_percentage = {
-									percentage >= @civwar_pop_percent_needed
-									limit = {
-										pop_faction? = { is_same_value = event_target:civwar_party }
+								if = {
+									limit = { exists = event_target:civwar_party }
+									pop_amount_percentage = {
+										percentage >= @civwar_pop_percent_needed
+										limit = { pop_faction? = { is_same_value = event_target:civwar_party } }
 									}
 								}
+								# else = {
+								# 	pop_amount_percentage = {
+								# 		percentage >= @civwar_pop_percent_needed
+								# 		limit = { has_same_ethics = { SCOPE1 = this SCOPE2 = event_target:cw_scope_initializer } }
+								# 	}
+								# }
 							}
 						}
 						every_owned_planet = {
@@ -3656,12 +3665,19 @@ create_civil_war = {
 								solar_system = { is_capital_system = no }
 								has_ground_combat = no
 								is_occupied_flag = no
-								pop_amount_percentage = {
-									percentage >= @civwar_pop_percent_needed
-									limit = {
-										pop_faction? = { is_same_value = event_target:civwar_party }
+								if = {
+									limit = { exists = event_target:civwar_party }
+									pop_amount_percentage = {
+										percentage >= @civwar_pop_percent_needed
+										limit = { pop_faction? = { is_same_value = event_target:civwar_party } }
 									}
 								}
+								# else = {
+								# 	pop_amount_percentage = {
+								# 		percentage >= @civwar_pop_percent_needed
+								# 		limit = { has_same_ethics = { SCOPE1 = this SCOPE2 = event_target:cw_scope_initializer } }
+								# 	}
+								# }
 							}
 							set_timed_carrier_flag = { flag = maybe_balkan_war days = 30 }
 							prev = { change_variable = { which = yes_rebel_planets value = 1 } }
@@ -3674,12 +3690,19 @@ create_civil_war = {
 								solar_system = { is_capital_system = no }
 								has_ground_combat = no
 								is_occupied_flag = no
-								pop_amount_percentage = {
-									percentage >= 0
-									limit = {
-										pop_faction? = { is_same_value = event_target:civwar_party }
+								if = {
+									limit = { exists = event_target:civwar_party }
+									pop_amount_percentage = {
+										percentage >= 0
+										limit = { pop_faction? = { is_same_value = event_target:civwar_party } }
 									}
 								}
+								# else = {
+								# 	pop_amount_percentage = {
+								# 		percentage >= 0
+								# 		limit = { has_same_ethics = { SCOPE1 = this SCOPE2 = event_target:cw_scope_initializer } }
+								# 	}
+								# }
 							}
 							position = 0
 							order_by = trigger:pop_amount
@@ -3696,24 +3719,35 @@ create_civil_war = {
 
 							save_event_target_as = civil_war_planet
 							solar_system = { set_timed_star_flag = { flag = civwar_planet months = 3 } }
-							every_owned_pop_group = {
-								limit = {
-									pop_faction? = { is_same_value = event_target:civwar_party }
+							if = {
+								limit = { exists = event_target:civwar_party }
+								every_owned_pop_group = {
+									limit = { pop_faction? = { is_same_value = event_target:civwar_party } }
+									event_target:civwar_party = { change_variable = { which = mil_support value = 1 } }
 								}
-								event_target:civwar_party = { change_variable = { which = mil_support value = 1 } }
-							}
-							random_owned_pop_group = {
-								limit = {
-									pop_faction? = { is_same_value = event_target:civwar_party }
+								if = {
+									limit = { any_owned_pop_group = { pop_faction? = { is_same_value = event_target:civwar_party } } }
+									random_owned_pop_group = {
+										limit = { pop_faction? = { is_same_value = event_target:civwar_party } }
+										species = { save_event_target_as = civwar_species }
+									}
 								}
-								species = { save_event_target_as = civwar_species }
+								else_if = {
+									limit = { any_owned_pop_group = { species = { is_same_species = event_target:cw_war_leader.species } } }
+									event_target:cw_war_leader.species = { save_event_target_as = civwar_species }
+								}
+								else = { random_owned_pop_group = { species = { save_event_target_as = civwar_species } } }
 							}
-
+							else_if = {
+								limit = { any_owned_pop_group = { species = { is_same_species = event_target:cw_war_leader.species } } }
+								event_target:cw_war_leader.species = { save_event_target_as = civwar_species }
+							}
+							else = { random_owned_pop_group = { species = { save_event_target_as = civwar_species } } }
 							set_carrier_flag = balkan_war
 							set_carrier_flag = ethic_planet_rebellion_@this # Such that Balkanization doesnt result in a bunch of wars numbered different civil wars at the same time
 							get_ethic_plan_rebels = yes
-							# set_recent_civwar_flag = yes
 						}
+						last_created_country = { set_leader = event_target:cw_scope_initializer }
 					}
 				}
 				root.owner = { country_event = { id = civethic.9001 } }
@@ -3729,9 +3763,7 @@ create_civil_war = {
 		owner = { get_war_type_flag = yes }
 		if = {
 			limit = { target = { is_scope_type = pop_faction } }
-			# limit = { root.target = { is_scope_type = pop_faction } }
 			target = {
-			# root.target = {
 				save_event_target_as = civwar_party
 				save_event_target_as = cw_scope_initializer
 			}
@@ -3752,11 +3784,6 @@ create_civil_war = {
 						}
 					}
 					log = "| 2 Sector Civwar"
-
-					if = {
-						limit = { event_target:civwar_party = { is_regular_faction = yes } }
-						set_recent_civwar_flag = yes
-					}
 
 					event_target:civwar_party = {
 						random_owned_pop_group = { species = { save_event_target_as = civwar_species } }
@@ -3947,11 +3974,6 @@ create_civil_war = {
 								}
 							}
 						}
-					}
-
-					if = {
-						limit = { event_target:civwar_party = { is_regular_faction = yes } }
-						set_recent_civwar_flag = yes
 					}
 
 					# I Imagine this should stay past the first loop
@@ -4178,7 +4200,6 @@ create_civil_war = {
 									limit = { event_target:civwar_party = { is_regular_faction = yes } }
 									set_carrier_flag = ethic_planet_rebellion_@this # Such that Balkanization doesnt result in a bunch of wars numbered different civil wars at the same time
 									get_ethic_plan_rebels = yes
-									set_recent_civwar_flag = yes
 								}
 								else = {
 									set_carrier_flag = nat_planet_rebellion_@this # Such that Balkanization doesnt result in a bunch of wars numbered different civil wars at the same time
@@ -4412,194 +4433,6 @@ get_heir_one_planet_effect = {
 			}
 
 			carrier_event = { id = civplan.9000 }
-		}
-	}
-}
-
-set_recent_civwar_flag = {
-	event_target:civwar_party = {
-		switch = {
-			trigger = has_ethic
-			ethic_egalitarian = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 20 } }
-					}
-				}
-			}
-			ethic_authoritarian = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 20 } }
-					}
-				}
-			}
-			ethic_spiritualist = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 20 } }
-					}
-				}
-			}
-			ethic_materialist = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 20 } }
-					}
-				}	
-			}
-			ethic_militarist = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 20 } }
-					}
-				}
-			}
-			ethic_pacifist = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 20 } }
-					}
-				}	
-			}
-			ethic_xenophile = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 20 } }
-					}
-				}
-			}
-			ethic_xenophobe = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 20 } }
-					}
-				}
-			}
-			ethic_socialism = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 20 } }
-					}
-				}
-			}
-			ethic_capitalism = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 20 } }
-					}
-				}
-			}
-			ethic_cooperative = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 20 } }
-					}
-				}
-			}
-			ethic_competitive = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 20 } }
-					}
-				}
-			}
-			ethic_industrial = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 20 } }
-					}
-				}
-			}
-			ethic_green = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 20 } }
-					}
-				}
-			}
-			ethic_anthropocentric = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 20 } }
-					}
-				}
-			}
-			ethic_ecocentric = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 20 } }
-					}
-				}
-			}
-			ethic_elitist = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 20 } }
-					}
-				}
-			}
-			ethic_pluralist = {
-				owner = {
-					random_list = {
-						40 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 5 } }
-						25 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 10 } }
-						20 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 15 } }
-						15 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 20 } }
-					}
-				}
-			}
 		}
 	}
 }
@@ -6948,7 +6781,7 @@ get_country_immediate_setup = {
 		}
 	}
 	
-	# Science
+	# Science Ship
 	create_fleet = {
 		effect = {
 			set_owner = root
@@ -6958,18 +6791,7 @@ get_country_immediate_setup = {
 			}
 			set_fleet_stance = evasive				
 			set_location = root.capital_scope
-			owner = {
-				get_leader_homeworld = yes
-				create_leader = {
-					name = random
-					class = scientist
-					sub_type = survey
-					species = owner_main_species
-					background_planet = event_target:leader_homeworld
-				}
-			}
-			set_leader = last_created_leader
-		}			
+		}
 	}
 
 	# Construction Ship
@@ -6986,31 +6808,34 @@ get_country_immediate_setup = {
 	}
 
 	# Create Leaders
-	get_leader_homeworld = yes
-	create_leader = {
-		class = official
-		species = owner_main_species
-		name = random
-		skill = 5
-		background_planet = event_target:leader_homeworld
-	}
-	while = {
-		count = 2
+	if = {
+		limit = { NOT = { any_owned_leader = { is_ruler = no leader_class = official } } }
 		get_leader_homeworld = yes
 		create_leader = {
-			class = commander
-			species = owner_main_species
+			class = official
+			species = ruler.species
+			name = random
+			skill = 5
+			background_planet = event_target:leader_homeworld
+		}
+	}
+	if = {
+		limit = { NOT = { any_owned_leader = { is_ruler = no leader_class = scientist } } }
+		get_leader_homeworld = yes
+		create_leader = {
+			class = scientist
+			species = ruler.species
 			name = random
 			skill = 5
 			background_planet = event_target:leader_homeworld
 		}
 	}
 	while = {
-		count = 3
+		limit = { count_owned_leader = { count < 2 limit = { is_ruler = no leader_class = commander } } }
 		get_leader_homeworld = yes
 		create_leader = {
-			class = scientist
-			species = owner_main_species
+			class = commander
+			species = ruler.species
 			name = random
 			skill = 5
 			background_planet = event_target:leader_homeworld
@@ -7949,6 +7774,14 @@ set_defected_real = {
 			show_message = no
 		}
 	}
+	if = {
+		limit = { event_target:civwar_rebels = { is_rival_government = no } }
+		remove_term_trait = yes
+	}
+	if = {
+		limit = { is_variable_set = leader_term_count }
+		set_variable = { which = leader_term_count value = 0 }
+	}
 }
 
 #####################
@@ -8036,6 +7869,8 @@ get_declare_war_civwar = {
 			else_if = {
 				inline_script = { script = effects/declare_civwar_name_effect NUM = 20 }
 			}
+
+			set_war_ethic_flag = yes
 		}
 	}
 	
@@ -8122,6 +7957,7 @@ get_declare_war_total_civwar = {
 			else_if = {
 				inline_script = { script = effects/declare_civwar_name_effect NUM = 20 }
 			}
+			set_war_ethic_flag = yes
 		}
 	}
 	
@@ -8215,6 +8051,7 @@ get_declare_war_plan_rebellion = {
 				inline_script = { script = effects/declare_planwar_name_effect NUM = 20 }
 			}
 
+			set_war_ethic_flag = yes
 
 		}
 	}
@@ -8317,6 +8154,7 @@ get_declare_war_sec_rebellion = {
 				inline_script = { script = effects/declare_secwar_name_effect NUM = 20 }
 			}
 
+			set_war_ethic_flag = yes
 		}
 	}
 
@@ -9015,6 +8853,32 @@ get_traitor_outcome = {
 				}
 				country_event = { id = civend.1004 }
 			}
+		}
+	}
+}
+
+set_war_ethic_flag = {
+	event_target:civwar_rebels = {
+		switch = {
+			trigger = has_country_flag
+			civwar_auth = { prev = { set_war_flag = AUTH_war } }
+			civwar_egal = { prev = { set_war_flag = EGAL_war } }
+			civwar_mil = { prev = { set_war_flag = MIL_war } }
+			civwar_pac = { prev = { set_war_flag = PAC_war } }
+			civwar_mat = { prev = { set_war_flag = MAT_war } }
+			civwar_spi = { prev = { set_war_flag = SPI_war } }
+			civwar_phile = { prev = { set_war_flag = PHILE_war } }
+			civwar_phobe = { prev = { set_war_flag = PHOBE_war } }
+			civwar_soc = { prev = { set_war_flag = SOC_war } }
+			civwar_cap = { prev = { set_war_flag = CAP_war } }
+			civwar_coop = { prev = { set_war_flag = COOP_war } }
+			civwar_comp = { prev = { set_war_flag = COMP_war } }
+			civwar_indus = { prev = { set_war_flag = INDUS_war } }
+			civwar_green = { prev = { set_war_flag = GREEN_war } }
+			civwar_anthro = { prev = { set_war_flag = ANTHRO_war } }
+			civwar_eco = { prev = { set_war_flag = ECO_war } }
+			civwar_elite = { prev = { set_war_flag = ELITE_war } }
+			civwar_plur = { prev = { set_war_flag = PLUR_war } }
 		}
 	}
 }
@@ -10933,7 +10797,7 @@ exile_restoration_gen_effect = {
 			}
 		}
 
-		# Science
+		# Science Ship
 		create_fleet = {
 			effect = {
 				set_owner = event_target:new_homeland
@@ -11366,7 +11230,13 @@ rebel_army_effect = {
 	if = {
 		limit = { check_variable = { which = num_sep_pops value = 0 } }
 		log = "| NOTE: BACKUP SEPS CREATED"
-		set_variable = { which = num_sep_pops value = event_target:cw_scope_initializer.mil_support }
+		set_variable_to_random_value = {
+			which = num_sep_pops
+			min = 1
+			max = 5
+			rounded = yes
+		}
+		# set_variable = { which = num_sep_pops value = event_target:cw_scope_initializer.mil_support }
 		# set_variable = { which = num_sep_pops value = 10 }
 		# divide_variable = { which = num_sep_pops value = 3 }
 		ceiling_variable = num_sep_pops

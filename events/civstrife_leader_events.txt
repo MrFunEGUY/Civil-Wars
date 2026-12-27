@@ -45,9 +45,10 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civleader.1000"
+		# log = "event: civleader.1000"
 		random = {
 			chance = value:leader_civil_war_oppurtunity
+			# chance = 100
 			country_event = { id = civleader.1001 days = 3 }
 		}
 	}
@@ -69,7 +70,7 @@ country_event = { #
 	}
 
 	immediate = {
-		log = "event: civleader.1001"
+		# log = "event: civleader.1001"
 		random_owned_leader = {
 			limit = {
 				is_fake_leader = no
@@ -78,6 +79,7 @@ country_event = { #
 			}
 			random = {
 				chance = value:leader_election_dispute_chance
+				# chance = 100
 				leader_event = { id = civleader.1002 days = 4 random = 14 }
 			}
 		}
@@ -99,7 +101,7 @@ leader_event = {
 	}
 
 	immediate = {
-		log = "event: civleader.1002"
+		# log = "event: civleader.1002"
 		set_cooldown = 18000 ## 50 years
 		set_leader_flag = cw_cannot_be_fired
 		set_leader_flag = election_dispute_leader
@@ -137,7 +139,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civleader.1003"
+		# log = "event: civleader.1003"
 	}
 
 	option = {
@@ -170,7 +172,7 @@ situation_event = {
 	}
 
 	immediate = {
-		log = "event: civleader.1010"
+		# log = "event: civleader.1010"
 		set_situation_flag = protests_happened
 		target = { set_leader_flag = protests_happened }
 	}
@@ -203,7 +205,7 @@ situation_event = {
 	}
 
 	immediate = {
-		log = "event: civleader.1011"
+		# log = "event: civleader.1011"
 		set_situation_flag = terror_happened
 		target = { set_leader_flag = terror_happened }
 		owner.capital_scope = {
@@ -294,7 +296,7 @@ situation_event = {
 	}
 
 	immediate = {
-		log = "event: civleader.1020"
+		# log = "event: civleader.1020"
 		set_situation_flag = watergate_happened
 		target = { set_leader_flag = watergate_happened }
 	}
@@ -322,7 +324,7 @@ leader_event = { ## Declare War or Not Decision
 	}
 	
 	immediate = {
-		log = "event: civleader.1090"
+		# log = "event: civleader.1090"
 		random = {
 			chance = value:election_out_is_allowed
 			set_leader_flag = leader_can_be_pacified
@@ -371,6 +373,7 @@ leader_event = { ## Declare War or Not Decision
 		hidden_effect = {
 			random = {
 				chance = value:leader_dispute_civil_war_chance
+				# chance = 100
 				create_civil_war = yes
 			}
 		}
@@ -420,7 +423,7 @@ leader_event = { ## Leader Admits Defeat
 	}
 
 	immediate = {
-		log = "event: civleader.1091"
+		# log = "event: civleader.1091"
 	}
 
 	option = {

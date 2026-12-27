@@ -10,7 +10,7 @@ namespace = civplan
 # Planetary Rebellion #
 #######################
 
-### Triggers country_event for the defender upon victory
+# Triggers country_event for the defender upon defeat
 ### Root = country, planet owner
 ### From = country, attack leader
 ### FromFrom = planet
@@ -36,7 +36,7 @@ country_event = {
 
 		save_event_target_as = civwar_originator
 
-		FromFrom = {
+		fromfrom.carrier = {
 			set_owner = root.from
 			solar_system.starbase = { set_owner = root.from }
 		}
@@ -59,60 +59,60 @@ country_event = {
 
 		# Planetary Rebellions
 		if = {
-			limit = { FromFrom = { has_carrier_flag = ethic_planet_rebellion_@this } }
-			FromFrom = { remove_carrier_flag = ethic_planet_rebellion_@this }
+			limit = { fromfrom.carrier = { has_carrier_flag = ethic_planet_rebellion_@this } }
+			fromfrom.carrier = { remove_carrier_flag = ethic_planet_rebellion_@this }
 			from = { set_country_flag = plan_rebel_country }
 		}
 		else_if = {
-			limit = { FromFrom = { has_carrier_flag = nat_planet_rebellion_@this } }
-			FromFrom = { remove_carrier_flag = nat_planet_rebellion_@this }
+			limit = { fromfrom.carrier = { has_carrier_flag = nat_planet_rebellion_@this } }
+			fromfrom.carrier = { remove_carrier_flag = nat_planet_rebellion_@this }
 			from = { set_country_flag = nat_plan_rebels }
 		}
 		else_if = {
-			limit = { FromFrom = { has_carrier_flag = sep_planet_rebellion } }
-			FromFrom = { remove_carrier_flag = sep_planet_rebellion }
+			limit = { fromfrom.carrier = { has_carrier_flag = sep_planet_rebellion } }
+			fromfrom.carrier = { remove_carrier_flag = sep_planet_rebellion }
 			from = { set_country_flag = plan_rebel_country }
 		}
 		else_if = {
-			limit = { FromFrom = { has_carrier_flag = heir_planetary_rebellion } }
-			FromFrom = { remove_carrier_flag = heir_planetary_rebellion }
+			limit = { fromfrom.carrier = { has_carrier_flag = heir_planetary_rebellion } }
+			fromfrom.carrier = { remove_carrier_flag = heir_planetary_rebellion }
 			# from = { set_country_flag = heir_rebel_country } # Done on Creation
 		}
 		else_if = {
-			limit = { FromFrom = { has_carrier_flag = plan_slave_revolt } }
-			FromFrom = { remove_carrier_flag = slave_revolt }
+			limit = { fromfrom.carrier = { has_carrier_flag = plan_slave_revolt } }
+			fromfrom.carrier = { remove_carrier_flag = slave_revolt }
 			from = { set_country_flag = plan_slave_rebel_country }
 		}
 		# Sectoral Rebellions
 		else_if = {
-			limit = { FromFrom = { has_carrier_flag = ethic_sector_rebellion } }
-			FromFrom = { remove_carrier_flag = ethic_sector_rebellion }
+			limit = { fromfrom.carrier = { has_carrier_flag = ethic_sector_rebellion } }
+			fromfrom.carrier = { remove_carrier_flag = ethic_sector_rebellion }
 			from = { set_country_flag = ethic_sec_rebels }
 			get_sector_name_leader = yes
 		}
 		else_if = {
-			limit = { FromFrom = { has_carrier_flag = sep_sector_rebellion } }
-			FromFrom = { remove_carrier_flag = sep_sector_rebellion }
+			limit = { fromfrom.carrier = { has_carrier_flag = sep_sector_rebellion } }
+			fromfrom.carrier = { remove_carrier_flag = sep_sector_rebellion }
 			from = { set_country_flag = sep_sec_rebels }
 			get_sector_name_leader = yes
 		}
 		else_if = {
-			limit = { FromFrom = { has_carrier_flag = nat_sector_rebellion } }
-			FromFrom = { remove_carrier_flag = nat_sector_rebellion }
+			limit = { fromfrom.carrier = { has_carrier_flag = nat_sector_rebellion } }
+			fromfrom.carrier = { remove_carrier_flag = nat_sector_rebellion }
 			from = { set_country_flag = nat_sec_rebels }
 			get_sector_name_leader = yes
 		}
 		else_if = {
-			limit = { FromFrom = { has_carrier_flag = sec_slave_revolt } }
-			FromFrom = { remove_carrier_flag = sec_slave_revolt }
+			limit = { fromfrom.carrier = { has_carrier_flag = sec_slave_revolt } }
+			fromfrom.carrier = { remove_carrier_flag = sec_slave_revolt }
 			from = { set_country_flag = sec_slave_rebel_country }
 			get_sector_name_leader = yes
 		}
 
 		if = {
-			limit = { any_owned_leader = { has_leader_flag = dummy_party_leader_@FromFrom } }
+			limit = { any_owned_leader = { has_leader_flag = dummy_party_leader_@fromfrom.carrier } }
 			random_owned_leader = {
-				limit = { has_leader_flag = dummy_party_leader_@FromFrom }
+				limit = { has_leader_flag = dummy_party_leader_@fromfrom.carrier }
 				save_event_target_as = civwar_party_name_leader
 				leader_event = { id = civ_misc_leader.1000 days = 90 }
 			}
@@ -130,7 +130,7 @@ country_event = {
 				event_target:civwar_rebels = { NOT = { has_country_flag = nat_civwar } }
 				OR = {
 					from = { has_origin = origin_legendary_leader_death }
-					FromFrom = {
+					fromfrom.carrier = {
 						OR = {
 							has_carrier_flag = balkan_war
 							has_carrier_flag = small_civil_war
@@ -138,15 +138,16 @@ country_event = {
 					}
 				}
 			}
-			# log = "2"
+			log = "2"
 			if = {
-				limit = { FromFrom = { has_carrier_flag = small_civil_war } }
-				FromFrom = { remove_carrier_flag = small_civil_war }
+				limit = { fromfrom.carrier = { has_carrier_flag = small_civil_war } }
+				fromfrom.carrier = { remove_carrier_flag = small_civil_war }
+				log = "small civil war"
 				country_event = { id = civcom.1100 }
 			}
 			else_if = {
-				limit = { FromFrom = { has_carrier_flag = balkan_war } }
-				FromFrom = { remove_carrier_flag = balkan_war }
+				limit = { fromfrom.carrier = { has_carrier_flag = balkan_war } }
+				fromfrom.carrier = { remove_carrier_flag = balkan_war }
 				country_event = { id = civcom.1000 }
 			}
 			else_if = {
@@ -159,8 +160,8 @@ country_event = {
 			limit = { event_target:civwar_rebels = { has_country_flag = nat_civwar } }
 			# log = "3"
 			random_country = {
-				limit = { has_country_flag = nat_planet_@FromFrom }
-				remove_country_flag = nat_planet_@FromFrom
+				limit = { has_country_flag = nat_planet_@fromfrom.carrier }
+				remove_country_flag = nat_planet_@fromfrom.carrier
 				save_event_target_as = nat_motherland_model
 			}
 			if = { # Query Motherland if possible
@@ -230,7 +231,7 @@ country_event = {
 	}
 
 	immediate = {	
-		log = "event: civplan.1100"
+		# log = "event: civplan.1100"
 
 		FromFrom = {
 			random_list = {
@@ -330,7 +331,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civplan.4000"
+		# log = "event: civplan.4000"
 		every_owned_planet = {
 			limit = {
 				NOT = { exists = sector }
@@ -358,7 +359,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civplan.4010"
+		# log = "event: civplan.4010"
 		every_owned_planet = {
 			limit = {
 				OR = {
@@ -409,7 +410,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civplan.9010"
+		# log = "event: civplan.9010"
 		FromFrom = { remove_carrier_flag = heir_planetary_rebellion }
 		event_target:heir_civil_war_dummy_country = {
 			ruler = {

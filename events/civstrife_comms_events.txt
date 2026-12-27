@@ -33,7 +33,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.1000"
+		# log = "event: civcom.1000"
 		get_motherland_effect = yes
 	}
 
@@ -107,7 +107,7 @@ country_event = {
 	inline_script = "comms/rebellion_with_vas_desc"
 
 	immediate = {
-		log = "event: civcom.1005"
+		# log = "event: civcom.1005"
 		get_motherland_effect = yes
 	}
 
@@ -227,7 +227,7 @@ country_event = {
 	inline_script = "comms/civil_war_no_vas"
 
 	immediate = {
-		log = "event: civcom.1100"
+		# log = "event: civcom.1100"
 		event_target:civwar_rebels = {
 			if = {
 				limit = { is_overlord = yes }
@@ -378,7 +378,7 @@ country_event = {
 	inline_script = "comms/civil_war_with_vas"
 
 	immediate = {
-		log = "event: civcom.1105"
+		# log = "event: civcom.1105"
 		get_motherland_effect = yes
 	}
 
@@ -481,7 +481,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.1200"
+		# log = "event: civcom.1200"
 	}
 
 
@@ -626,7 +626,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.2000"
+		# log = "event: civcom.2000"
 		save_event_target_as = civwar_originator ## Just in Case...
 
 		hidden_effect = {
@@ -719,7 +719,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.2010"
+		# log = "event: civcom.2010"
 		hidden_effect = {
 			event_target:civwar_rebels = {
 				set_subject_of = {
@@ -778,7 +778,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.2020"
+		# log = "event: civcom.2020"
 		hidden_effect = {
 			event_target:civwar_rebels = {
 				every_system_within_border = {
@@ -844,7 +844,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.2025"
+		# log = "event: civcom.2025"
 	}
 
 	option = {
@@ -919,7 +919,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.3000"
+		# log = "event: civcom.3000"
 		event_target:crisis_sector = {
 			if = {
 				limit = { has_sector_flag = leader_rebel_sector }
@@ -1001,7 +1001,7 @@ country_event = {
 
 	after = {
 		hidden_effect = {
-			log = "event: civcom.3010"
+			# log = "event: civcom.3010"
 			make_succession_crisis_gov_country = yes
 			after_comms_cleanup_effect = yes
 		}
@@ -1037,7 +1037,7 @@ country_event = {
 
 	after = {
 		hidden_effect = {
-			log = "event: civcom.3015"
+			# log = "event: civcom.3015"
 			make_succession_crisis_dynast_country = yes
 			after_comms_cleanup_effect = yes
 		}
@@ -1095,7 +1095,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.3020"
+		# log = "event: civcom.3020"
 		random_list = {
 			15 = { event_target:crisis_sector = { set_sector_flag = gov_monetary } }
 			40 = { event_target:crisis_sector = { set_sector_flag = gov_subject } }
@@ -1213,7 +1213,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.3100"
+		# log = "event: civcom.3100"
 	}
 
 	# This means war
@@ -1305,7 +1305,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.4000"
+		# log = "event: civcom.4000"
 	}
 
 	# Abstain from assisting
@@ -1681,7 +1681,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.4100"
+		# log = "event: civcom.4100"
 	}
 
 	# Bye
@@ -1722,7 +1722,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.4110"
+		# log = "event: civcom.4110"
 	}
 
 	# Nevermind
@@ -1872,7 +1872,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.4120"
+		# log = "event: civcom.4120"
 		get_fleet_effect = yes
 	}
 
@@ -2012,7 +2012,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.4121"
+		# log = "event: civcom.4121"
 		get_fleet_effect = yes
 	}
 
@@ -2238,7 +2238,7 @@ fleet_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.4122"
+		# log = "event: civcom.4122"
 		save_event_target_as = leased_civwar_fleet
 		owner = { country_event = { id = civcom.4123 } }
 	}
@@ -2267,7 +2267,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.4123"
+		# log = "event: civcom.4123"
 	}
 
 
@@ -2407,7 +2407,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.4125"
+		# log = "event: civcom.4125"
 	}
 
 
@@ -2493,7 +2493,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.5000"
+		# log = "event: civcom.5000"
 		if = {
 			limit = { NOT = { exists = event_target:civil_war_secretary } }
 			create_leader = {
@@ -2917,7 +2917,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.7000"
+		# log = "event: civcom.7000"
 	}
 
 	# Execute
@@ -2993,7 +2993,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.7001"
+		# log = "event: civcom.7001"
 	}
 
 	# Execute
@@ -3027,7 +3027,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.7002"
+		# log = "event: civcom.7002"
 	}
 
 	# Torture
@@ -3061,7 +3061,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.7003"
+		# log = "event: civcom.7003"
 	}
 
 	# Imprison
@@ -3097,7 +3097,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.7004"
+		# log = "event: civcom.7004"
 	}
 
 	# Pardon
@@ -3133,7 +3133,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.7005"
+		# log = "event: civcom.7005"
 	}
 
 	# Banish
@@ -3172,7 +3172,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.7100"
+		# log = "event: civcom.7100"
 	}
 
 	# Execute
@@ -3253,7 +3253,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.7110"
+		# log = "event: civcom.7110"
 	}
 
 	option = {
@@ -3307,7 +3307,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.7115"
+		# log = "event: civcom.7115"
 	}
 
 	# Imprison
@@ -3347,7 +3347,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.8000"
+		# log = "event: civcom.8000"
 	}
 
 	# Deny them asylum
@@ -3471,7 +3471,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.8100"
+		# log = "event: civcom.8100"
 	}
 
 	## Deny them asylum
@@ -3605,7 +3605,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civcom.9000"
+		# log = "event: civcom.9000"
 	}
 
 	# Deny Hosting Them

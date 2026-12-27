@@ -4,16 +4,10 @@ origin = origin_plan_rebellion
 civics = random
 flag = random
 randomize_ethos = yes
+nomadic = no
 effect = {
 	set_country_flag = plan_rebel_country
 	if = {
-		limit = { is_strict_dem = yes }
-		random = {
-			chance = 50
-			shift_ethic = ethic_fanatic_egalitarian
-		}
-	}
-	else_if = {
 		limit = { is_imperial_authority = yes }
 		random = {
 			chance = 50

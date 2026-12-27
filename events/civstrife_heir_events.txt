@@ -25,7 +25,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civheir.1000"
+		# log = "event: civheir.1000"
 
 		country_event = { id = civheir.1001 days = 2 random = 21 }
 
@@ -56,7 +56,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civheir.1001"
+		# log = "event: civheir.1001"
 
 		if = {
 			limit = {
@@ -189,7 +189,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civheir.2000"
+		# log = "event: civheir.2000"
 
 		if = {
 			limit = { exists = event_target:gov_switch_country }
@@ -258,7 +258,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civheir.2005"
+		# log = "event: civheir.2005"
 
 		if = {
 			limit = { exists = event_target:gov_switch_country }
@@ -326,7 +326,7 @@ country_event = {
 	}
 	
 	immediate = {
-		log = "event: civheir.2100"
+		# log = "event: civheir.2100"
 
 		if = {
 			limit = { NOT = { exists = event_target:heir_civil_war_dummy_country } }
@@ -384,7 +384,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civheir.3000"
+		# log = "event: civheir.3000"
 		event_target:disinherited_heir = {
 			# set_owner = root
 			save_event_target_as = defeated_traitor
@@ -409,7 +409,7 @@ country_event = {
 	}
 	
 	immediate = {
-		log = "event: civheir.3010"
+		# log = "event: civheir.3010"
 
 		save_event_target_as = traitor_home_country
 
@@ -471,7 +471,7 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		log = "event: civheir.3020"
+		# log = "event: civheir.3020"
 	}
 
 	option = {
@@ -493,7 +493,7 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		log = "event: civheir.3030"
+		# log = "event: civheir.3030"
 	}
 
 	option = { # How dare they accept them!
@@ -520,7 +520,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civheir.6000"
+		# log = "event: civheir.6000"
 
 		random_country = {
 			limit = { has_country_flag = ruler_heir_connection_@from }
@@ -537,7 +537,7 @@ leader_event = { # Actual Appointed Heir Ruler Flag Fix
 	is_triggered_only = yes
 
 	immediate = {
-		log = "event: civheir.6200"
+		# log = "event: civheir.6200"
 		leader_event = { id = civheir.6210 days = 2 }
 	}
 }
@@ -552,7 +552,7 @@ leader_event = {
 	}
 
 	immediate = {
-		log = "event: civheir.6210"
+		# log = "event: civheir.6210"
 		remove_leader_flag = civil_war_ruler_heir_disinherited
 	}
 }
@@ -572,7 +572,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civheir.8000"
+		# log = "event: civheir.8000"
 
 		from = { save_event_target_as = dead_disinherited_heir }
 
@@ -593,7 +593,7 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		log = "event: civheir.8005"
+		# log = "event: civheir.8005"
 		if = {
 			limit = {
 				num_owned_planets > 1
@@ -721,7 +721,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civheir.8100"
+		# log = "event: civheir.8100"
 	}
 
 	option = { # One less threat to stability.
@@ -760,7 +760,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civheir.8200"
+		# log = "event: civheir.8200"
 		heir = { save_event_target_as = disinherited_heir_maybe }
 
 		create_country = {
@@ -802,7 +802,7 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		log = "event: civheir.8210"
+		# log = "event: civheir.8210"
 
 		if = {
 			limit = { is_imperial_authority = no }
@@ -864,14 +864,14 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		from = { has_leader_flag = appointed_heir }
+		from = { is_appointed_heir = yes }
 		is_country_type_with_subjects = yes
 		is_primitive = no
 		has_primitive_civic = no
 	}
 
 	immediate = {
-		log = "event: civheir.9000"
+		# log = "event: civheir.9000"
 		from = { save_event_target_as = disinherited_heir_first }
 		clone_leader = {
 			target = event_target:disinherited_heir_first

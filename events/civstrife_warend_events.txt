@@ -41,7 +41,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.1000"
+		# log = "event: civend.1000"
 
 		from.ruler = {
 			set_owner = root
@@ -96,7 +96,7 @@ country_event = {
 	# Unfortunate we couldn't capture them
 	option = {
 		name = civend.1001.a
-		log = "event: civend.1001"
+		# log = "event: civend.1001"
 		hidden_effect = {
 			event_target:defeated_traitor = {
 				kill_leader = { show_notification = no }
@@ -128,7 +128,7 @@ country_event = {
 	option = {
 		name = civend.1003.a
 		hidden_effect = {
-			log = "event: civend.1003"
+			# log = "event: civend.1003"
 			set_fled_fled_year = yes
 			country_event = { id = civend.5000 }
 		}
@@ -161,7 +161,7 @@ country_event = {
 	}
 
 	after = {
-		log = "event: civend.1004"
+		# log = "event: civend.1004"
 		if = {
 			limit = { has_country_flag = captured_by_coup }
 			remove_country_flag = captured_by_coup
@@ -188,7 +188,7 @@ country_event = { ## If the rebels win, effectively make them the motherland cou
 	}
 
 	immediate = {
-		log = "event: civend.1500"
+		# log = "event: civend.1500"
 
 		random_playable_country = {
 			limit = { has_country_flag = rival_to_@root }
@@ -237,7 +237,7 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		log = "event: civend.1501"
+		# log = "event: civend.1501"
 		## So this should usually capture the original homeworld, but if not, it does make for an interesting narrative change. Will need to see how often its not the original.
 		ordered_owned_planet = {
 			position = 0
@@ -270,7 +270,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.1510"
+		# log = "event: civend.1510"
 
 		random_playable_country = {
 			limit = { has_country_flag = mother_rival_to_@root }
@@ -340,7 +340,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.2000"
+		# log = "event: civend.2000"
 
 		random_subject = {
 			limit = { has_country_flag = subject_for_traitor_@from }
@@ -393,7 +393,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.3000"
+		# log = "event: civend.3000"
 		fromfrom = {
 			every_attacker = {
 				limit = {
@@ -432,7 +432,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.3005"
+		# log = "event: civend.3005"
 		every_subject = {
 			limit = { has_country_flag = helped_rebels_sub }
 			remove_country_flag = helped_rebels_sub
@@ -468,7 +468,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.3006"
+		# log = "event: civend.3006"
 		FromFromFrom = {
 			every_subject = {
 				limit = { has_country_flag = helped_rebels_sub }
@@ -505,7 +505,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.3010"
+		# log = "event: civend.3010"
 		from = {
 			every_subject = {
 				set_subject_of = {
@@ -545,7 +545,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.3020"
+		# log = "event: civend.3020"
 		from = {
 			every_subject = {
 				limit = { has_country_flag = helped_rebels_sub }
@@ -589,7 +589,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.3030"
+		# log = "event: civend.3030"
 		fromfrom = {
 			every_war_participant = {
 				limit = {
@@ -634,7 +634,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.3031"
+		# log = "event: civend.3031"
 		fromfrom = {
 			every_war_participant = {
 				limit = {
@@ -681,7 +681,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.3032"
+		# log = "event: civend.3032"
 		FromFromFromFrom = {
 			every_war_participant = {
 				limit = {
@@ -710,7 +710,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.3045"
+		# log = "event: civend.3045"
 		if = {
 			limit = { has_country_flag = helped_rebels_sub }
 			remove_country_flag = helped_rebels_sub
@@ -739,7 +739,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.3100"
+		# log = "event: civend.3100"
 		every_controlled_fleet = {
 			limit = { has_fleet_flag = civwar_loaned_fleet }
 			remove_fleet_flag = civwar_loaned_fleet
@@ -770,7 +770,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.3132"
+		# log = "event: civend.3132"
 		FromFromFrom = {
 			every_controlled_fleet = {
 				limit = { has_fleet_flag = civwar_loaned_fleet }
@@ -781,6 +781,538 @@ country_event = {
 				}
 			}
 		}
+	}
+}
+
+
+# End Ethic Flag Civil Wars
+country_event = {
+	id = civend.3200
+	hide_window = yes
+	is_triggered_only = yes
+
+	## BOTH
+	## on_war_won
+	## A war has been won
+	# Root = Winner Warleader
+	# From = Loser Warleader
+	# FromFrom = War
+
+	## AND
+	## on_status_quo
+	## on_status_quo_forced
+	## A status quo has been signed
+	## A status quo has been signed, by force
+	# Root = Actor
+	# From = Recipient
+	# FromFrom = Main Attacker
+	# FromFromFrom = Main Defender
+	# FromFromFromFrom = War
+
+	trigger = {
+		if = {
+			limit = { fromfrom = { is_scope_type = country } }
+			fromfromfromfrom = {
+				OR = {
+					has_war_flag = AUTH_war
+					has_war_flag = EGAL_war
+					has_war_flag = MIL_war
+					has_war_flag = PAC_war
+					has_war_flag = MAT_war
+					has_war_flag = SPI_war
+					has_war_flag = PHILE_war
+					has_war_flag = PHOBE_war
+					has_war_flag = SOC_war
+					has_war_flag = CAP_war
+					has_war_flag = COOP_war
+					has_war_flag = COMP_war
+					has_war_flag = INDUS_war
+					has_war_flag = GREEN_war
+					has_war_flag = ANTHRO_war
+					has_war_flag = ECO_war
+					has_war_flag = ELITE_war
+					has_war_flag = PLUR_war
+				}
+			}
+		}
+		else = {
+			fromfrom = {
+				OR = {
+					has_war_flag = AUTH_war
+					has_war_flag = EGAL_war
+					has_war_flag = MIL_war
+					has_war_flag = PAC_war
+					has_war_flag = MAT_war
+					has_war_flag = SPI_war
+					has_war_flag = PHILE_war
+					has_war_flag = PHOBE_war
+					has_war_flag = SOC_war
+					has_war_flag = CAP_war
+					has_war_flag = COOP_war
+					has_war_flag = COMP_war
+					has_war_flag = INDUS_war
+					has_war_flag = GREEN_war
+					has_war_flag = ANTHRO_war
+					has_war_flag = ECO_war
+					has_war_flag = ELITE_war
+					has_war_flag = PLUR_war
+				}
+			}	
+		}
+	}
+
+	immediate = {
+
+		if = {
+			limit = { fromfrom = { is_scope_type = country } }
+			fromfromfromfrom = {
+				switch = {
+					trigger = has_war_flag
+					AUTH_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 20 } }
+							}
+						}
+					}
+					EGAL_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 20 } }
+							}
+						}	
+					}
+					MIL_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 20 } }
+							}
+						}
+					}
+					PAC_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 20 } }
+							}
+						}
+					}
+					MAT_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 20 } }
+							}
+						}
+					}
+					SPI_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 20 } }
+							}
+						}
+					}
+					PHILE_war = {
+						root= {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 20 } }
+							}
+						}
+					}
+					PHOBE_war = {
+						root= {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 20 } }
+							}
+						}
+					}
+					SOC_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 20 } }
+							}
+						}
+					}
+					CAP_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 20 } }
+							}
+						}
+					}
+					COOP_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 20 } }
+							}
+						}
+					}
+					COMP_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 20 } }
+							}
+						}
+					}
+					INDUS_war = {
+						root= {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 20 } }
+							}
+						}
+					}
+					GREEN_war = {
+						root= {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 20 } }
+							}
+						}
+					}
+					ANTHRO_war = {
+						owner root {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 20 } }
+							}
+						}
+					}
+					ECO_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 20 } }
+							}
+						}
+					}
+					ELITE_war = {
+						root= {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 20 } }
+							}
+						}
+					}
+					PLUR_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 20 } }
+							}
+						}
+					}
+				}
+			}
+
+		}
+		else = {
+			fromfrom = {
+				switch = {
+					trigger = has_war_flag
+					AUTH_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_AUTH years = 20 } }
+							}
+						}
+					}
+					EGAL_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_EGAL years = 20 } }
+							}
+						}	
+					}
+					MIL_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_MIL years = 20 } }
+							}
+						}
+					}
+					PAC_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_PAC years = 20 } }
+							}
+						}
+					}
+					MAT_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_MAT years = 20 } }
+							}
+						}
+					}
+					SPI_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_SPI years = 20 } }
+							}
+						}
+					}
+					PHILE_war = {
+						root= {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_PHILE years = 20 } }
+							}
+						}
+					}
+					PHOBE_war = {
+						root= {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_PHOBE years = 20 } }
+							}
+						}
+					}
+					SOC_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_SOC years = 20 } }
+							}
+						}
+					}
+					CAP_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_CAP years = 20 } }
+							}
+						}
+					}
+					COOP_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_COOP years = 20 } }
+							}
+						}
+					}
+					COMP_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_COMP years = 20 } }
+							}
+						}
+					}
+					INDUS_war = {
+						root= {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_INDUS years = 20 } }
+							}
+						}
+					}
+					GREEN_war = {
+						root= {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_GREEN years = 20 } }
+							}
+						}
+					}
+					ANTHRO_war = {
+						owner root {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_ANTHRO years = 20 } }
+							}
+						}
+					}
+					ECO_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_ECO years = 20 } }
+							}
+						}
+					}
+					ELITE_war = {
+						root= {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_ELITE years = 20 } }
+							}
+						}
+					}
+					PLUR_war = {
+						root = {
+							random_list = {
+								40 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 5 } }
+								25 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 10 } }
+								20 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 15 } }
+								15 = { set_timed_country_flag = { flag = civ_war_recent_PLUR years = 20 } }
+							}
+						}
+					}
+				}
+			}
+		}
+
+
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = AUTH_war } }
+		# 	set_country_flag = civ_war_recent_AUTH
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = EGAL_war } }
+		# 	set_country_flag = civ_war_recent_EGAL
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = MIL_war } }
+		# 	set_country_flag = civ_war_recent_MIL
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = PAC_war } }
+		# 	set_country_flag = civ_war_recent_PAC
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = MAT_war } }
+		# 	set_country_flag = civ_war_recent_MAT
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = SPI_war } }
+		# 	set_country_flag = civ_war_recent_SPI
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = PHILE_war } }
+		# 	set_country_flag = civ_war_recent_PHILE
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = PHOBE_war } }
+		# 	set_country_flag = civ_war_recent_PHOBE
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = SOC_war } }
+		# 	set_country_flag = civ_war_recent_SOC
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = CAP_war } }
+		# 	set_country_flag = civ_war_recent_CAP
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = COOP_war } }
+		# 	set_country_flag = civ_war_recent_COOP
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = COMP_war } }
+		# 	set_country_flag = civ_war_recent_COMP
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = INDUS_war } }
+		# 	set_country_flag = civ_war_recent_INDUS
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = GREEN_war } }
+		# 	set_country_flag = civ_war_recent_GREEN
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = ANTHRO_war } }
+		# 	set_country_flag = civ_war_recent_ANTHRO
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = ECO_war } }
+		# 	set_country_flag = civ_war_recent_ECO
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = ELITE_war } }
+		# 	set_country_flag = civ_war_recent_ELITE
+		# }
+		# if = {
+		# 	limit = { fromfrom = { has_war_flag = PLUR_war } }
+		# 	set_country_flag = civ_war_recent_PLUR
+		# }
 	}
 }
 
@@ -798,7 +1330,7 @@ country_event = {
 	}
 	
 	immediate = {
-		log = "event: civend.5000"
+		# log = "event: civend.5000"
 
 		# Note: Make subjects able to recieve traitors, at the risk of their overlord finding out.
 		
@@ -876,7 +1408,7 @@ country_event = {
 	option = { # How dare they accept them!
 		name = civend.5002.a
 		hidden_effect = {
-			log = "event: civend.5002"
+			# log = "event: civend.5002"
 			add_opinion_modifier = {
 				who = from
 				modifier = opinion_received_traitor
@@ -932,7 +1464,7 @@ country_event = {
 	option = { # Good
 		name = civend.6000.a
 		hidden_effect = {
-			log = "event: civend.6000"
+			# log = "event: civend.6000"
 			event_target:defeated_traitor = { kill_leader = { show_notification = no } }
 			switch = {
 				trigger = has_country_flag
@@ -970,7 +1502,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.8000"
+		# log = "event: civend.8000"
 
 		if = {
 			limit = { fromfrom = { using_war_goal = { type = wg_install_traitor owner = root } } }
@@ -1051,7 +1583,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.9000"
+		# log = "event: civend.9000"
 
 		from = {
 			save_global_event_target_as = dead_grateful_leader
@@ -1093,7 +1625,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civend.9001"
+		# log = "event: civend.9001"
 
 		from = { save_event_target_as = dead_traitor }
 

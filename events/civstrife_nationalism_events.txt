@@ -1493,7 +1493,7 @@ carrier_event = { # Get nat Flags when a planet changes owners
 					sector = {
 						set_sector_flag = fundamental_sector_@root.owner
 						every_system_within_border = {
-							every_owned_planet = {
+							every_system_planet = {
 								limit = { is_owned_by = root.owner }
 								set_carrier_flag = fundamental_planet_@root.owner
 							}
@@ -1618,7 +1618,7 @@ carrier_event = { # Get sector nat flag check every year
 	is_triggered_only = yes
 
 	trigger = {
-		owner = { is_nomadic = no }
+		owner? = { is_nomadic = no }
 		is_sector_capital = yes
 		sector? = {
 			NOT = { has_sector_flag = frontier_sector_@root.owner }

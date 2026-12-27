@@ -5,11 +5,11 @@ civics = random
 flag = random
 randomize_ethos = yes
 ethos = { ethic = $ETH_1$ }
-ethos = { ethic = $ETH_2$ }
+nomadic = $NOMAD$
 effect = {
 	save_event_target_as = civwar_rebels
 	if = {
-		limit = { exists = event_target:cw_scope_initializer}
+		limit = { exists = event_target:cw_scope_initializer }
 		event_target:cw_scope_initializer = {
 			switch = {
 				trigger = has_ethic
@@ -32,6 +32,7 @@ effect = {
 				ethic_elitist = { event_target:civwar_rebels = { set_country_flag = civwar_elite } }
 				ethic_pluralist = { event_target:civwar_rebels = { set_country_flag = civwar_plur } }
 			}
+
 		}
 
 		if = { ## Cant create auth_corporate_imperial via create_country, will give a broken country, so just change it when it works is the best solution

@@ -8,9 +8,8 @@ civics = random
 flag = random
 randomize_ethos = yes
 ethos = { ethic = $ETH_1$ }
-ethos = { ethic = $ETH_2$ }
+nomadic = $NOMAD$
 effect = {
-	log = "GEN COUNTRY HIT"
 	save_event_target_as = civwar_rebels
 	if = {
 		limit = { exists = event_target:cw_scope_initializer }
@@ -38,7 +37,6 @@ effect = {
 			}
 		}
 
-		log = "AUTH: [this.GetAuthority]"
 
 		if = { ## Cant create auth_corporate_imperial via create_country, will give a broken country, so just change it when it works is the best solution
 			limit = {

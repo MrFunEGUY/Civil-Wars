@@ -422,6 +422,7 @@ situation_civstrife_faction_iso_sep_sec = {
 			has_crisis = yes
 			situation_progress < 0
 			NOT = { exists = target }
+			any_war = { is_total_war = yes }
 			target = { count_owned_pop_amount = { count < 500 } }
 			target = { any_owned_pop_group = { sector = { any_owned_planet = { is_capital = yes } } } }
 			target = { any_owned_pop_group = { sector.sector_capital = { has_carrier_flag = rebellion_suppressed } } }

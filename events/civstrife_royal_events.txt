@@ -21,7 +21,7 @@ country_event = {
 	}
 
 	immediate = {
-		log = "event: civroyal.1000"
+		# log = "event: civroyal.1000"
 
 		if = {
 			limit = {
@@ -320,7 +320,7 @@ country_event = { # Disputed Ruler Ascension, start situation
 	}
 
 	immediate = {
-		log = "event: civroyal.1010"
+		# log = "event: civroyal.1010"
 
 		ruler = {
 			if = {
@@ -362,7 +362,7 @@ country_event = { # Officials/Dynasts are considering rebellion, start situation
 	}
 
 	immediate = {
-		log = "event: civroyal.1020"
+		# log = "event: civroyal.1020"
 		if = {
 			limit = { NOT = { is_variable_set = succession_crisis } }
 			set_variable = { which = succession_crisis value = 1 }
@@ -409,7 +409,7 @@ situation_event = { # Send Message out to officials to ask if they are loyal
 	}
 
 	immediate = {
-		log = "event: civroyal.1100"
+		# log = "event: civroyal.1100"
 		set_situation_flag = loyalty_test_sent
 		situation_event = { id = civroyal.1105 days = 1 random = 29 }
 	}
@@ -428,7 +428,7 @@ situation_event = { # Send Message out to officials to ask if they are loyal
 	}
 
 	immediate = {
-		log = "event: civroyal.1105"
+		# log = "event: civroyal.1105"
 
 		target = {
 			set_variable = { which = all_potential_sectors value = 0 }
@@ -449,7 +449,7 @@ situation_event = { # Send Message out to officials to ask if they are loyal
 						NOT = { any_system_within_border = { is_capital_system = yes } }
 						OR = {
 							NOT = { exists = sector_capital.leader }
-							sector_capital.leader? = { NOT = { has_leader_flag = appointed_heir } } # An heir wants a larger stable realm to inherit
+							sector_capital.leader? = { is_appointed_heir = no } # An heir wants a larger stable realm to inherit
 						}
 					}
 					if = {
@@ -502,7 +502,7 @@ situation_event = { # Rebel Sectors Exist
 	is_triggered_only = yes
 
 	immediate = {
-		log = "event: civroyal.1110"
+		# log = "event: civroyal.1110"
 
 		event_target:global_event_country = { change_variable = { which = total_gal_coup_rebs value = 1 } }
 
@@ -565,7 +565,7 @@ situation_event = { # Rebel Sectors Dont Exist
 	}
 
 	after = {
-		log = "event: civroyal.1115"
+		# log = "event: civroyal.1115"
 		hidden_effect = {
 			destroy_situation = this
 		}
@@ -587,7 +587,7 @@ situation_event = { # Query Official
 	}
 
 	immediate = {
-		log = "event: civroyal.1120"
+		# log = "event: civroyal.1120"
 
 		save_event_target_as = succession_crisis_sit
 
@@ -674,7 +674,7 @@ country_event = { # Succession Country Subjects Join War Fix
 	}
 
 	immediate = {
-		log = "event: civroyal.1200"
+		# log = "event: civroyal.1200"
 		every_subject = {
 			limit = { is_at_war = no }
 			join_war = overlord
@@ -693,7 +693,7 @@ country_event = { # Succession Country Subjects Join War Fix
 # 	trigger = {
 # 		exists = heir
 # 		num_sectors > 1
-# 		heir = { NOT = { has_leader_flag = appointed_heir } }
+# 		heir = { is_appointed_heir = no }
 # 	}
 
 # 	immediate = {

@@ -2,22 +2,22 @@ defined_text = {
 	name = triggered_revolutionary_desc
 	random = no
 	text = {
-		trigger = { gender = indeterminable }
-		localization_key = leader_trait_revolutionary_genderless_desc
-	}
-	text = {
 		trigger = {
-			is_ruler = yes
+			is_variable_set = year_rebelled
 			owner = { is_rival_government = yes }
 		}
 		localization_key = leader_trait_revolutionary_total_ruler_desc
 	}
 	text = {
 		trigger = {
-			is_ruler = no
+			NOT = { is_variable_set = year_rebelled }
 			owner = { is_rival_government = yes }
 		}
 		localization_key = leader_trait_revolutionary_total_desc
+	}
+	text = {
+		trigger = { gender = indeterminable }
+		localization_key = leader_trait_revolutionary_genderless_desc
 	}
 	default = leader_trait_revolutionary_reg_desc
 }
@@ -121,10 +121,6 @@ defined_text = {
 	text = {
 		trigger = { has_authority = auth_corporate_imperial }
 		localization_key = auth_corporate_imperial
-	}
-	text = {
-		trigger = { has_authority = auth_strict_democratic }
-		localization_key = auth_strict_democratic
 	}
 	text = {
 		trigger = { has_authority = auth_dict_democratic }

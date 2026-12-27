@@ -1,4 +1,11 @@
 if = {
+	limit = { any_owned_leader = { has_leader_flag = personal_civil_war } }
+	random_owned_leader = {
+		limit = { has_leader_flag = personal_civil_war }
+		save_event_target_as = new_rebel_leader
+	}
+}
+else_if = {
 	limit = { homeworld_ethic_leader_exists = { ETHIC = $ETHIC$ } }
 	inline_script = { script = effects/get_homeworld_ethic_leader ETHIC = $ETHIC$ }
 }

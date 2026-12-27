@@ -47,7 +47,7 @@ country_event = { # Planetary Unrest Counter
 	}
 
 	immediate = {
-		log = "event: civsep.1000"
+		# log = "event: civsep.1000"
 		every_owned_planet = {
 			limit = {
 				has_any_planet_rebellion_stopper = no
@@ -143,7 +143,7 @@ country_event = { # Planetary Decrease unrest Counter
 	}
 
 	immediate = {
-		log = "event: civsep.1010"
+		# log = "event: civsep.1010"
 		every_owned_planet = {
 			limit = {
 				pop_amount > 0
@@ -202,7 +202,7 @@ country_event = { # Planetary Calm Counter
 	}
 
 	immediate = {
-		log = "event: civsep.1020"
+		# log = "event: civsep.1020"
 		every_owned_planet = {
 			limit = {
 				pop_amount > 0
@@ -267,7 +267,7 @@ country_event = { # Planetary Decrease Calm counter
 	}
 
 	immediate = {
-		log = "event: civsep.1030"
+		# log = "event: civsep.1030"
 		every_owned_planet = {
 			limit = { combined_planet_unrest_calm_retick_check = yes }
 			subtract_variable = { which = calm_tick value = 1 }
@@ -285,7 +285,7 @@ country_event = { # Sectoral Calm counter on stability increase and remove separ
 	}
 
 	immediate = {
-		log = "event: civsep.1100"
+		# log = "event: civsep.1100"
 
 		if = {
 			limit = {
@@ -432,7 +432,7 @@ country_event = { # Sectoral Decrease calm counter on stability decrease after s
 	}
 
 	immediate = {
-		log = "event: civsep.1110"
+		# log = "event: civsep.1110"
 		every_owned_sector = {
 			limit = { combined_sector_calm_retick_check = yes }
 			sector_capital = { subtract_variable = { which = calm_tick value = 1 } }
@@ -459,7 +459,7 @@ carrier_event = { # Create First Separatists, Planetary
 	}
 
 	immediate = {
-		log = "event: civsep.2000"
+		# log = "event: civsep.2000"
 		##PLANETARY
 		owner = {
 			start_situation = {
@@ -516,7 +516,7 @@ country_event = { # Sector Separatist Party Form Check
 	}
 
 	immediate = {
-		log = "event: civsep.3000"
+		# log = "event: civsep.3000"
 
 		every_owned_sector = {
 			limit = {
@@ -566,10 +566,11 @@ country_event = { # Find isolated sectors
 		these_are_rebels_in_rebellion = no
 		under_one_rule_check = yes
 		civwar_valid_trigger = yes
+		NOT = { any_war = { is_total_war = yes } }
 	}
 
 	immediate = {
-		log = "event: civsep.3100"
+		# log = "event: civsep.3100"
 
 		capital_scope.solar_system = {
 			create_fleet = {
@@ -684,7 +685,7 @@ country_event = { # Start Isolated Sector Chains
 	}
 
 	immediate = {
-		log = "event: civsep.3110"
+		# log = "event: civsep.3110"
 		every_owned_sector = {
 			limit = {
 				NOR = {
@@ -767,7 +768,7 @@ country_event = { # Check disapproving Factions every month
 	}
 
 	immediate = {
-		log = "event: civsep.4000"
+		# log = "event: civsep.4000"
 		random_pop_faction = {
 			limit = {
 				count_owned_pop_amount = { count >= 500 }
@@ -900,7 +901,7 @@ situation_event = { # Planetary Revolt Event
 	}
 
 	immediate = {
-		log = "event: civsep.4110"
+		# log = "event: civsep.4110"
 		target = {
 			random = {
 				chance = @base_plan_rebellion_chance
@@ -1009,7 +1010,7 @@ situation_event = { # Sectoral Revolt Event
 	}
 
 	immediate = {
-		log = "event: civsep.4210"
+		# log = "event: civsep.4210"
 
 		if = {
 			limit = { root.target = { is_iso_sector_separatist_faction = no } }
@@ -1116,7 +1117,7 @@ situation_event = { # Sectoral Revolt Event
 							set_leader_flag = leader_civil_war_isolated
 							set_leader_flag = situation_leader_@root
 							if = {
-								limit = { has_leader_flag = appointed_heir }
+								limit = { is_appointed_heir = yes }
 								set_leader_flag = civil_war_leader_heir_isolated
 							}
 							setup_rebel_leader_effect = yes
@@ -1130,7 +1131,7 @@ situation_event = { # Sectoral Revolt Event
 							set_leader_flag = leader_civil_war_isolated
 							set_leader_flag = situation_leader_@root
 							if = {
-								limit = { has_leader_flag = appointed_heir }
+								limit = { is_appointed_heir = yes }
 								set_leader_flag = civil_war_leader_heir_isolated
 							}
 							setup_rebel_leader_effect = yes
@@ -1283,7 +1284,7 @@ country_event = { # Slave Unrest Counter
 	}
 
 	immediate = {
-		log = "event: civsep.5000"
+		# log = "event: civsep.5000"
 		every_owned_planet = {
 			limit = {
 				is_capital = no
@@ -1380,7 +1381,7 @@ country_event = { # Slave Decrease unrest Counter
 	}
 
 	immediate = {
-		log = "event: civsep.5010"
+		# log = "event: civsep.5010"
 		every_owned_planet = {
 			limit = {
 				pop_amount > 0
@@ -1451,7 +1452,7 @@ country_event = { # Slave Calm counter
 	}
 
 	immediate = {
-		log = "event: civsep.5020"
+		# log = "event: civsep.5020"
 		every_owned_planet = {
 			limit = {
 				pop_amount > 0
@@ -1519,7 +1520,7 @@ country_event = { # Slave Decrease Calm counter
 	}
 
 	immediate = {
-		log = "event: civsep.5030"
+		# log = "event: civsep.5030"
 		every_owned_planet = {
 			limit = { combined_planet_slave_calm_retick_check = yes }
 			subtract_variable = { which = slave_calm_tick value = 1 }
@@ -1576,7 +1577,7 @@ country_event = { # Sectoral Slave Situation Form Check
 	}
 
 	immediate = {
-		log = "event: civsep.5100"
+		# log = "event: civsep.5100"
 
 		every_owned_sector = {
 			limit = {
@@ -1686,7 +1687,7 @@ country_event = { # Sectoral Slave Calm counter on stability increase and remove
 	}
 
 	immediate = {
-		log = "event: civsep.5110"
+		# log = "event: civsep.5110"
 
 		if = {
 			limit = {
@@ -1871,7 +1872,7 @@ country_event = { # Sectoral Slave Decrease calm counter on stability decrease a
 	}
 
 	immediate = {
-		log = "event: civsep.5120"
+		# log = "event: civsep.5120"
 		every_owned_sector = {
 			limit = { combined_sector_slave_calm_retick_check = yes }
 			sector_capital = { subtract_variable = { which = sec_slave_calm_tick value = 1 } }
@@ -1886,7 +1887,7 @@ situation_event = { # Slave Revolt Upkeep and Initializer
 
 
 	immediate = {
-		log = "event: civsep.5200"
+		# log = "event: civsep.5200"
 
 		if = {
 			limit = { is_situation_type = situation_civstrife_sep_slaves_plan }
@@ -1945,7 +1946,7 @@ situation_event = { # Slave Revolt Event
 	}
 
 	immediate = {
-		log = "event: civsep.5205"
+		# log = "event: civsep.5205"
 		if = {
 			limit = { is_situation_type = situation_civstrife_sep_slaves_plan }
 			target = {
@@ -2024,7 +2025,7 @@ carrier_event = { # Slave Situation start event, taken from unrest.55
 	situation = event_target:new_situation
 
 	immediate = {
-		log = "event: civsep.5500"
+		# log = "event: civsep.5500"
 		set_carrier_flag = plan_slave_sep_active
 		owner = {
 			start_situation = {
@@ -2077,7 +2078,7 @@ country_event = { # Remove Separatists from capital and core sector (ie if you m
 	}
 
 	immediate = {
-		log = "event: civsep.6000"
+		# log = "event: civsep.6000"
 
 		if = {
 			limit = { capital_scope = { has_carrier_flag = plan_slave_sep_active } }

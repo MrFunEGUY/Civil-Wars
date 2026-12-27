@@ -288,8 +288,8 @@ on_create = {
 	event_target:nat_country_$NAT_FAC_NUM$ = { save_event_target_as = sep_target_loc }
 	nat_faction_first_effect = yes
 	set_name = {
-		key = nat_country_real_name
-		variable_string = "[sep_target_loc.GetAdj]"
+		key = nat_separatist_real_name
+		variable_string = "[sep_target_loc.GetName]"
 		variable_string = "[last_created_leader.GetName]"
 	}
 	nat_faction_second_effect = yes

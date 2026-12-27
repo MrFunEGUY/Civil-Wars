@@ -52,8 +52,6 @@ paragon_origin_launch_rebelion = {
 			}
 		}
 
-		set_recent_civwar_flag = yes
-
 		create_party_name_leader = yes
 
 		random_owned_sector = {
@@ -76,13 +74,6 @@ paragon_origin_launch_rebelion = {
 					40 = {
 						create_country = {
 							authority = auth_democratic
-							ethos = { ethic = ethic_fanatic_egalitarian }
-							inline_script = { script = civil_war_country_creation/under_one_rule_civil_war }
-						}
-					}
-					60 = {
-						create_country = {
-							authority = auth_strict_democratic
 							ethos = { ethic = ethic_fanatic_egalitarian }
 							inline_script = { script = civil_war_country_creation/under_one_rule_civil_war }
 						}
@@ -464,8 +455,6 @@ paragon_origin_launch_rebelion = {
 			}
 		}
 
-		set_recent_civwar_flag = yes
-
 		# I Imagine this should stay past the first loop
 		event_target:civwar_party = {
 			save_event_target_as = civwar_party
@@ -550,13 +539,6 @@ paragon_origin_launch_rebelion = {
 								40 = {
 									create_country = {
 										authority = auth_democratic
-										ethos = { ethic = ethic_fanatic_egalitarian }
-										inline_script = { script = civil_war_country_creation/under_one_rule_civil_war }
-									}
-								}
-								60 = {
-									create_country = {
-										authority = auth_strict_democratic
 										ethos = { ethic = ethic_fanatic_egalitarian }
 										inline_script = { script = civil_war_country_creation/under_one_rule_civil_war }
 									}
@@ -791,13 +773,6 @@ paragon_origin_launch_rebelion = {
 									ethos = { ethic = ethic_fanatic_egalitarian }
 								}
 							}
-							60 = {
-								create_rebels = {
-									authority = auth_strict_democratic
-									inline_script = { script = civil_war_country_creation/under_one_rule_rebels }
-									ethos = { ethic = ethic_fanatic_egalitarian }
-								}
-							}
 						}
 					}
 					else = {
@@ -908,7 +883,6 @@ paragon_origin_launch_rebelion = {
 					set_timed_carrier_flag = { flag = under_one_rule_balkan_war days = 30 }
 					set_timed_carrier_flag = { flag = under_one_rule_small_civil_war days = 30 }
 					set_carrier_flag = ethic_planet_rebellion_@this # Such that Balkanization doesnt result in a bunch of wars numbered different civil wars at the same time
-					set_recent_civwar_flag = yes
 					if = {
 						limit = { has_global_flag = cultural_overhaul_active }
 						if = {
@@ -917,13 +891,6 @@ paragon_origin_launch_rebelion = {
 								50 = {
 									create_rebels = {
 										authority = auth_democratic
-										inline_script = { script = civil_war_country_creation/under_one_rule_rebels }
-										ethos = { ethic = ethic_fanatic_egalitarian }
-									}
-								}
-								60 = {
-									create_rebels = {
-										authority = auth_strict_democratic
 										inline_script = { script = civil_war_country_creation/under_one_rule_rebels }
 										ethos = { ethic = ethic_fanatic_egalitarian }
 									}
